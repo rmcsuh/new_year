@@ -30,7 +30,7 @@
     50% { opacity: 0.5; }
   }
 
-  /* ---------- ЁЛКИ (общий стиль) ---------- */
+  /* ---------- ЁЛКИ ---------- */
   .tree {
     position: absolute; bottom: 0;
     width: 0; height: 0;
@@ -47,15 +47,12 @@
     transform: translateX(-50%);
   }
 
-  /* Дальний слой — маленькие, тусклые */
   #trees-far { position: absolute; inset: 0; z-index: 1; }
   #trees-far .tree { border-bottom-color: #04070d; opacity: 0.7; }
 
-  /* Средний слой — между ними ходит Слендермен */
   #trees-mid { position: absolute; inset: 0; z-index: 3; }
   #trees-mid .tree { border-bottom-color: #060a12; opacity: 0.95; }
 
-  /* Передний слой — крупные стволы/ветки по краям */
   #trees-near { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
   .trunk {
     position: absolute; bottom: -5%;
@@ -149,9 +146,13 @@
     bottom: 24%;
     left: 50%;
     width: 34px; height: 150px;
-    z-index: 2; /* между дальним (1) и средним (3) слоями деревьев */
+    z-index: 2;
     transform: translateX(-50%);
-    transition: left 0.1s linear, bottom 1.5s ease-in-out, transform 1.5s ease-in-out;
+    transition: left 1.2s ease-in-out, opacity 0.5s ease-in-out,
+                bottom 1.5s ease-in-out, transform 1.5s ease-in-out;
+  }
+  .slender.hidden {
+    opacity: 0;
   }
   .slender .body {
     position: absolute; bottom: 0; left: 50%;
@@ -192,6 +193,7 @@
     transform: translateX(-50%) scale(6) !important;
     transition: all 2.4s cubic-bezier(0.7, 0, 0.9, 1) !important;
     animation: none !important;
+    opacity: 1 !important;
   }
 
   /* ---------- СКРИМЕР ---------- */
@@ -205,39 +207,76 @@
     overflow: hidden;
   }
   #scream.active { display: flex; }
+
   #scream .face {
-    width: 80vmin; height: 80vmin;
-    background: radial-gradient(ellipse at 50% 45%, #f2f4f8 0%, #c8ccd4 60%, #8a8e96 100%);
-    border-radius: 50% 50% 46% 46%;
+    width: 90vmin; height: 110vmin;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.08) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 60%, #e8ecf2 0%, #b8bcc4 40%, #6a6e76 75%, #2a2e36 100%);
+    border-radius: 45% 45% 40% 40% / 50% 50% 50% 50%;
     position: relative;
-    animation: shake 0.12s infinite;
-    box-shadow: 0 0 100px rgba(200,210,230,0.4);
+    animation: screamShake 0.08s infinite;
+    box-shadow: 0 0 140px rgba(180,190,210,0.35), inset 0 0 60px rgba(0,0,0,0.4);
+    transform: scale(1.2);
   }
+  /* глазницы — вытянутые чёрные овалы */
   #scream .face::before, #scream .face::after {
-    content: ""; position: absolute; top: 38%;
-    width: 9%; height: 14%;
-    background: #000;
+    content: ""; position: absolute; top: 34%;
+    width: 18%; height: 26%;
+    background: radial-gradient(ellipse at 50% 50%, #000 0%, #000 70%, transparent 100%);
     border-radius: 50%;
-    filter: blur(2px);
+    filter: blur(1px);
   }
-  #scream .face::before { left: 30%; }
-  #scream .face::after { right: 30%; }
-  @keyframes shake {
-    0% { transform: translate(0,0) rotate(0deg); }
-    25% { transform: translate(-3px,2px) rotate(-0.5deg); }
-    50% { transform: translate(3px,-2px) rotate(0.5deg); }
-    75% { transform: translate(-2px,-2px) rotate(-0.3deg); }
-    100% { transform: translate(2px,2px) rotate(0.3deg); }
+  #scream .face::before { left: 22%; }
+  #scream .face::after { right: 22%; }
+
+  /* рот — тонкая тёмная линия */
+  #scream .mouth {
+    position: absolute; bottom: 22%; left: 50%;
+    width: 36%; height: 2%;
+    background: #1a1a1a;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(0,0,0,0.6);
   }
+
+  @keyframes screamShake {
+    0% { transform: translate(0,0) scale(1.2) rotate(0deg); }
+    20% { transform: translate(-6px,4px) scale(1.22) rotate(-1deg); }
+    40% { transform: translate(6px,-4px) scale(1.18) rotate(1deg); }
+    60% { transform: translate(-5px,-3px) scale(1.21) rotate(-0.6deg); }
+    80% { transform: translate(5px,3px) scale(1.19) rotate(0.6deg); }
+    100% { transform: translate(0,0) scale(1.2) rotate(0deg); }
+  }
+
   #scream .flash {
     position: absolute; inset: 0;
     background: #fff;
-    animation: flash 0.5s ease-out;
+    animation: flashWhite 0.35s ease-out;
     pointer-events: none;
   }
-  @keyframes flash {
+  #scream .flash.red {
+    background: #b30000;
+    animation: flashRed 0.6s ease-out 0.35s;
+  }
+  @keyframes flashWhite {
     0% { opacity: 1; }
     100% { opacity: 0; }
+  }
+  @keyframes flashRed {
+    0% { opacity: 0.7; }
+    100% { opacity: 0; }
+  }
+
+  /* затемнение после скримера */
+  #scream .fadeout {
+    position: absolute; inset: 0;
+    background: #000;
+    opacity: 0;
+    animation: fadeToBlack 0.8s ease-in 2.7s forwards;
+  }
+  @keyframes fadeToBlack {
+    to { opacity: 1; }
   }
 
   /* ---------- ЗАГЛУШКА СЦЕНЫ 2 ---------- */
@@ -281,25 +320,18 @@
 <div id="scene">
 
   <div id="stars"></div>
-
-  <!-- Дальний слой деревьев -->
   <div id="trees-far"></div>
 
-  <!-- Слендермен (за средним слоем) -->
-  <div class="slender walking" id="slender">
+  <div class="slender" id="slender">
     <div class="body"></div>
     <div class="arm left"></div>
     <div class="arm right"></div>
     <div class="head"></div>
   </div>
 
-  <!-- Средний слой деревьев (перекрывает Слендермена) -->
   <div id="trees-mid"></div>
-
-  <!-- Сугроб -->
   <div class="snowdrift"></div>
 
-  <!-- Подарок -->
   <div class="gift">
     <div class="lid"></div>
     <div class="box"></div>
@@ -308,10 +340,8 @@
     <div class="bow"></div>
   </div>
 
-  <!-- Снег -->
   <div id="snow"></div>
 
-  <!-- Передний слой: стволы и ветки по краям -->
   <div id="trees-near">
     <div class="trunk" style="left:-6px; height:100%;"></div>
     <div class="trunk" style="right:-6px; height:100%;"></div>
@@ -325,13 +355,15 @@
 
 <!-- Скример -->
 <div id="scream">
-  <div class="face"></div>
+  <div class="face"><div class="mouth"></div></div>
   <div class="flash"></div>
+  <div class="flash red"></div>
+  <div class="fadeout"></div>
 </div>
 
 <!-- Заглушка Сцены 2 -->
 <div id="scene2-placeholder">
-  <p>Сцена 2: здесь будет скример<br>и кнопка «Снять маску»</p>
+  <p>Сцена 2: здесь будет кнопка<br>«Снять маску»</p>
   <button onclick="location.reload()">Заново</button>
 </div>
 
@@ -349,9 +381,9 @@
     starsEl.appendChild(s);
   }
 
-  // ---------- Дальний слой деревьев (густой) ----------
+  // ---------- Дальний слой ----------
   const farEl = document.getElementById('trees-far');
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 22; i++) {
     const el = document.createElement('div');
     el.className = 'tree';
     const w = 12 + Math.random() * 14;
@@ -363,16 +395,17 @@
     farEl.appendChild(el);
   }
 
-  // ---------- Средний слой деревьев (крупнее, перекрывают Слендермена) ----------
+  // ---------- Средний слой ----------
   const midEl = document.getElementById('trees-mid');
   const midTrees = [
-    { left: 10, w: 26, h: 60 },
-    { left: 22, w: 30, h: 72 },
-    { left: 35, w: 24, h: 55 },
-    { left: 47, w: 28, h: 68 },
-    { left: 60, w: 26, h: 62 },
-    { left: 72, w: 32, h: 75 },
-    { left: 85, w: 28, h: 58 }
+    { left: 8,  w: 30, h: 65 },
+    { left: 20, w: 34, h: 78 },
+    { left: 33, w: 28, h: 58 },
+    { left: 45, w: 32, h: 72 },
+    { left: 58, w: 30, h: 66 },
+    { left: 70, w: 36, h: 80 },
+    { left: 83, w: 30, h: 62 },
+    { left: 94, w: 26, h: 55 }
   ];
   midTrees.forEach(t => {
     const el = document.createElement('div');
@@ -399,49 +432,135 @@
     snowEl.appendChild(s);
   }
 
-  // ---------- Слендермен: быстро ходит влево-вправо ----------
+  // ============================================================
+  //  СЛЕНДЕРМЕН — движение по сценарию
+  // ============================================================
   const slender = document.getElementById('slender');
-  let pos = 50;
-  let dir = 1;
-  let paused = false;
 
-  function moveSlender() {
-    if (paused) return;
-    pos += dir * 1.8; // скорость: 1.8% за 100мс = 18% в секунду
-    if (pos > 85) { pos = 85; dir = -1; }
-    if (pos < 15) { pos = 15; dir = 1; }
-    slender.style.left = pos + '%';
-
-    // редкие короткие остановки
-    if (Math.random() < 0.004) {
-      paused = true;
-      slender.classList.remove('walking');
-      setTimeout(() => {
-        paused = false;
-        slender.classList.add('walking');
-      }, 400 + Math.random() * 300);
-    }
+  // Вспомогательные функции
+  function setPos(percent) {
+    slender.style.left = percent + '%';
   }
-  const walkTimer = setInterval(moveSlender, 100);
-
-  // ---------- Через 15 секунд: поворот и приближение ----------
-  setTimeout(() => {
-    clearInterval(walkTimer);
+  function hide() {
+    slender.classList.add('hidden');
+  }
+  function show() {
+    slender.classList.remove('hidden');
+  }
+  function walk() {
+    slender.classList.add('walking');
+  }
+  function stopWalk() {
     slender.classList.remove('walking');
-    slender.classList.add('approach');
-  }, 15000);
+  }
 
-  // ---------- Скример ----------
+  // Сценарий (время от старта, мс):
+  // 0     — появляется в центре (50%), стоит
+  // 3000  — начинает идти влево → 20%
+  // 7000  — пауза
+  // 8000  — исчезает (ушёл в лес)
+  // 10000 — появляется справа (80%)
+  // 10000 — идёт вправо → 85% (чуть-чуть)
+  // 12000 — пауза
+  // 13000 — исчезает
+  // 15000 — появляется слева (20%)
+  // 15000 — идёт влево → 15%
+  // 17000 — пауза, смотрит на камеру
+  // 19000 — начинает приближение (approach)
+  // 22000 — скример
+  // 25500 — чёрный экран
+  // 27000 — заглушка
+
+  // старт: в центре
+  setPos(50);
+  walk();
+
+  // 3 сек: идёт влево до 20%
+  setTimeout(() => {
+    setPos(20);
+  }, 3000);
+
+  // 7 сек: пауза (останавливается)
+  setTimeout(() => {
+    stopWalk();
+  }, 7000);
+
+  // 8 сек: исчезает
+  setTimeout(() => {
+    hide();
+  }, 8000);
+
+  // 10 сек: появляется справа
+  setTimeout(() => {
+    setPos(80);
+    show();
+    walk();
+  }, 10000);
+
+  // 11.5 сек: идёт вправо до 85%
+  setTimeout(() => {
+    setPos(85);
+  }, 11000);
+
+  // 12.5 сек: пауза
+  setTimeout(() => {
+    stopWalk();
+  }, 12500);
+
+  // 13.5 сек: исчезает
+  setTimeout(() => {
+    hide();
+  }, 13500);
+
+  // 15.5 сек: появляется слева
+  setTimeout(() => {
+    setPos(20);
+    show();
+    walk();
+  }, 15500);
+
+  // 17 сек: идёт влево до 15%
+  setTimeout(() => {
+    setPos(15);
+  }, 17000);
+
+  // 18.5 сек: пауза, смотрит на камеру
+  setTimeout(() => {
+    stopWalk();
+  }, 18500);
+
+  // 20 сек: приближение
+  setTimeout(() => {
+    slender.classList.add('approach');
+  }, 20000);
+
+  // 23 сек: скример
   setTimeout(() => {
     document.getElementById('scream').classList.add('active');
-    if (navigator.vibrate) navigator.vibrate([80, 40, 80, 40, 200]);
-  }, 17600);
+    // звук через Web Audio (может не сработать на iPhone без тапа — но пробуем)
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(120, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 1.2);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 1.2);
+    } catch(e) {}
+    // вибрация
+    if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 300, 80, 200]);
+  }, 23000);
 
-  // ---------- Переход к заглушке Сцены 2 ----------
+  // 26.5 сек: убрать скример, показать заглушку
   setTimeout(() => {
     document.getElementById('scream').classList.remove('active');
     document.getElementById('scene2-placeholder').classList.add('active');
-  }, 19200);
+  }, 26500);
 
 })();
 </script>
