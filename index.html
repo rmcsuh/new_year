@@ -177,8 +177,6 @@
     box-shadow: 0 0 10px rgba(230,235,245,0.3);
     overflow: hidden;
   }
-
-  /* глаза, появляющиеся перед скримером */
   .slender .head .eye {
     position: absolute;
     top: 40%;
@@ -190,7 +188,6 @@
   }
   .slender .head .eye.left { left: 22%; }
   .slender .head .eye.right { right: 22%; }
-
   .slender .head .eye.visible {
     opacity: 1;
     box-shadow: 0 0 4px #000, 0 0 8px rgba(0,0,0,0.6);
@@ -229,7 +226,6 @@
                screamPulse 1.2s ease-in-out infinite 0.25s;
   }
 
-  /* «мясо» лица */
   #scream .face .skin {
     position: absolute; inset: 0;
     background:
@@ -242,8 +238,6 @@
       inset 0 -40px 60px rgba(0,0,0,0.5),
       0 0 140px rgba(120,130,140,0.3);
   }
-
-  /* тёмные прожилки */
   #scream .face .skin::before {
     content: ""; position: absolute; inset: 0;
     border-radius: inherit;
@@ -253,8 +247,6 @@
       linear-gradient(150deg, transparent 30%, rgba(20,15,15,0.18) 31%, transparent 32%),
       linear-gradient(20deg, transparent 60%, rgba(30,20,20,0.1) 61%, transparent 62%);
   }
-
-  /* трещины */
   #scream .face .crack1, #scream .face .crack2, #scream .face .crack3 {
     position: absolute;
     background: rgba(10,8,8,0.7);
@@ -264,7 +256,6 @@
   #scream .face .crack2 { top: 62%; left: 30%; width: 1.5px; height: 22%; transform: rotate(-25deg); }
   #scream .face .crack3 { top: 55%; right: 32%; width: 1.5px; height: 16%; transform: rotate(40deg); }
 
-  /* глазницы */
   #scream .face .socket {
     position: absolute; top: 30%;
     width: 20%; height: 22%;
@@ -275,8 +266,6 @@
   }
   #scream .face .socket.left { left: 18%; }
   #scream .face .socket.right { right: 18%; }
-
-  /* красное свечение внутри глазниц */
   #scream .face .socket::before {
     content: ""; position: absolute;
     top: 50%; left: 50%;
@@ -290,8 +279,6 @@
     0% { opacity: 0.4; transform: translate(-50%,-50%) scale(0.9); }
     100% { opacity: 0.9; transform: translate(-50%,-50%) scale(1.1); }
   }
-
-  /* зрачок-точка в глазнице */
   #scream .face .socket::after {
     content: ""; position: absolute;
     top: 50%; left: 50%;
@@ -302,7 +289,6 @@
     box-shadow: 0 0 6px #000;
   }
 
-  /* широкая пасть */
   #scream .face .mouth {
     position: absolute;
     bottom: 18%; left: 50%;
@@ -313,8 +299,6 @@
     box-shadow: inset 0 0 30px #000, 0 0 20px rgba(0,0,0,0.9);
     overflow: hidden;
   }
-
-  /* зубы сверху */
   #scream .face .mouth::before {
     content: ""; position: absolute;
     top: -2%; left: 0; right: 0;
@@ -332,8 +316,6 @@
       20% 100%, 15% 50%, 10% 100%, 5% 55%, 0 100%
     );
   }
-
-  /* зубы снизу */
   #scream .face .mouth::after {
     content: ""; position: absolute;
     bottom: -2%; left: 0; right: 0;
@@ -371,19 +353,18 @@
     50% { filter: brightness(1.15); }
   }
 
-  /* затемнение после скримера */
   #scream .fadeout {
     position: absolute; inset: 0;
     background: #000;
     opacity: 0;
     animation: fadeToBlack 0.8s ease-in 2.7s forwards;
   }
-  @keyframes fadeToBlack {
-    to { opacity: 1; }
-  }
+  @keyframes fadeToBlack { to { opacity: 1; } }
 
-  /* ---------- ЗАГЛУШКА СЦЕНЫ 2 ---------- */
-  #scene2-placeholder {
+  /* ============================================================
+     СЦЕНА 2: разоблачение
+     ============================================================ */
+  #scene2 {
     position: absolute; inset: 0;
     background: #05060a;
     z-index: 60;
@@ -391,31 +372,255 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    color: #d8e2f0;
-    text-align: center;
-    padding: 20px;
+    overflow: hidden;
   }
-  #scene2-placeholder.active { display: flex; }
-  #scene2-placeholder p {
-    font-size: 18px;
-    opacity: 0.7;
-    margin-bottom: 24px;
-    line-height: 1.5;
+  #scene2.active { display: flex; }
+
+  /* мягкое свечение на фоне сцены 2 */
+  #scene2 .glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(60,80,120,0.15) 0%, transparent 60%);
+    pointer-events: none;
   }
-  #scene2-placeholder button {
-    padding: 16px 40px;
-    font-size: 20px;
-    font-family: inherit;
-    background: transparent;
-    color: #d8e2f0;
-    border: 2px solid #d8e2f0;
+
+  /* общий контейнер фигуры */
+  #scene2 .figure {
+    position: relative;
+    width: 160px; height: 320px;
+    margin-bottom: 40px;
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  }
+
+  /* ---------- ДЕД МОРОЗ ---------- */
+  .santa {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+  }
+  .santa.visible { opacity: 1; transform: scale(1); }
+
+  .santa .hat {
+    position: absolute; top: 0; left: 50%;
+    width: 90px; height: 70px;
+    background: linear-gradient(180deg, #b81d1d 0%, #7a0f0f 100%);
+    border-radius: 50% 50% 10% 10% / 60% 60% 20% 20%;
+    transform: translateX(-50%);
+    box-shadow: inset -6px 0 12px rgba(0,0,0,0.3);
+  }
+  .santa .hat::after {
+    content: ""; position: absolute;
+    top: 60%; left: 50%;
+    width: 100px; height: 22px;
+    background: linear-gradient(180deg, #f0f0f0 0%, #c8c8c8 100%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .santa .pompon {
+    position: absolute; top: -14px; left: 50%;
+    width: 26px; height: 26px;
+    background: radial-gradient(circle at 40% 40%, #fff 0%, #d0d0d0 80%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(255,255,255,0.4);
+  }
+  .santa .face {
+    position: absolute; top: 58px; left: 50%;
+    width: 80px; height: 70px;
+    background: linear-gradient(180deg, #f0c8a0 0%, #d8a878 100%);
+    border-radius: 50% 50% 45% 45%;
+    transform: translateX(-50%);
+    box-shadow: inset 0 -6px 12px rgba(150,90,50,0.3);
+  }
+  .santa .face .eye {
+    position: absolute; top: 35%;
+    width: 8px; height: 8px;
+    background: #1a1a1a;
+    border-radius: 50%;
+  }
+  .santa .face .eye.left { left: 24%; }
+  .santa .face .eye.right { right: 24%; }
+  .santa .face .nose {
+    position: absolute; top: 48%; left: 50%;
+    width: 14px; height: 14px;
+    background: radial-gradient(circle at 40% 40%, #e88a7a 0%, #c06050 100%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+  .santa .beard {
+    position: absolute; top: 110px; left: 50%;
+    width: 110px; height: 110px;
+    background: linear-gradient(180deg, #f8f8f8 0%, #d8d8d8 70%, #b0b0b0 100%);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    transform: translateX(-50%);
+    box-shadow: inset 0 -10px 20px rgba(150,150,150,0.4);
+    clip-path: polygon(0 0, 100% 0, 95% 40%, 100% 70%, 90% 100%, 75% 85%, 60% 100%, 50% 90%, 40% 100%, 25% 85%, 10% 100%, 0 70%, 5% 40%);
+  }
+  .santa .body {
+    position: absolute; bottom: 0; left: 50%;
+    width: 120px; height: 140px;
+    background: linear-gradient(180deg, #b81d1d 0%, #7a0f0f 100%);
+    border-radius: 20px 20px 10px 10px;
+    transform: translateX(-50%);
+    box-shadow: inset -10px 0 20px rgba(0,0,0,0.3);
+  }
+  .santa .body::before {
+    content: ""; position: absolute;
+    top: 0; left: 50%;
+    width: 100%; height: 18px;
+    background: linear-gradient(180deg, #f0f0f0 0%, #c8c8c8 100%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+  .santa .body .belt {
+    position: absolute; top: 55%; left: 0; right: 0;
+    height: 14px;
+    background: #1a1a1a;
+  }
+  .santa .body .buckle {
+    position: absolute; top: 50%; left: 50%;
+    width: 20px; height: 20px;
+    background: #d4a020;
+    border: 3px solid #8a6a10;
+    border-radius: 3px;
+    transform: translate(-50%, -50%);
+  }
+  .santa .arm {
+    position: absolute; top: 130px;
+    width: 22px; height: 80px;
+    background: linear-gradient(180deg, #b81d1d 0%, #7a0f0f 100%);
+    border-radius: 10px;
+  }
+  .santa .arm.left { left: 10px; transform: rotate(10deg); }
+  .santa .arm.right { right: 10px; transform: rotate(-10deg); }
+
+  /* ---------- ТЫ (после бритья) ---------- */
+  .me {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+  }
+  .me.visible { opacity: 1; transform: scale(1); }
+
+  .me .hair {
+    position: absolute; top: 0; left: 50%;
+    width: 86px; height: 60px;
+    background: linear-gradient(180deg, #d8c088 0%, #b89a58 100%);
+    border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%;
+    transform: translateX(-50%);
+  }
+  /* чёлка до бровей */
+  .me .fringe {
+    position: absolute; top: 38px; left: 50%;
+    width: 78px; height: 26px;
+    background: linear-gradient(180deg, #d8c088 0%, #b89a58 100%);
+    border-radius: 0 0 50% 50% / 0 0 80% 80%;
+    transform: translateX(-50%);
+    box-shadow: inset 0 -4px 6px rgba(120,90,40,0.3);
+  }
+  .me .face {
+    position: absolute; top: 50px; left: 50%;
+    width: 72px; height: 84px;
+    background: linear-gradient(180deg, #f0d0b0 0%, #d8b088 100%);
+    border-radius: 50% 50% 46% 46%;
+    transform: translateX(-50%);
+    box-shadow: inset 0 -6px 12px rgba(150,100,60,0.3);
+  }
+  /* голубые глаза */
+  .me .face .eye {
+    position: absolute; top: 38%;
+    width: 14px; height: 10px;
+    background: radial-gradient(circle at 50% 50%, #4a90d8 0%, #2a6098 60%, #1a4070 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.4);
+  }
+  .me .face .eye.left { left: 20%; }
+  .me .face .eye.right { right: 20%; }
+  .me .face .eye::after {
+    content: ""; position: absolute;
+    top: 50%; left: 50%;
+    width: 5px; height: 5px;
+    background: #0a0a12;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  /* строгий нос — прямая вертикальная линия */
+  .me .face .nose {
+    position: absolute; top: 52%; left: 50%;
+    width: 6px; height: 20px;
+    background: linear-gradient(180deg, #d8b088 0%, #c09870 100%);
+    border-radius: 3px;
+    transform: translateX(-50%);
+    box-shadow: 1px 0 2px rgba(120,80,40,0.3);
+  }
+  /* губы — тонкая линия */
+  .me .face .mouth {
+    position: absolute; bottom: 18%; left: 50%;
+    width: 22px; height: 3px;
+    background: #b07060;
+    border-radius: 2px;
+    transform: translateX(-50%);
+  }
+  .me .body {
+    position: absolute; bottom: 0; left: 50%;
+    width: 100px; height: 160px;
+    background: linear-gradient(180deg, #2a3a5a 0%, #1a2540 100%);
+    border-radius: 18px 18px 10px 10px;
+    transform: translateX(-50%);
+    box-shadow: inset -8px 0 16px rgba(0,0,0,0.3);
+  }
+  .me .body::before {
+    content: ""; position: absolute;
+    top: 0; left: 50%;
+    width: 60%; height: 30px;
+    background: linear-gradient(180deg, #3a4a6a 0%, #2a3a5a 100%);
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-50%);
+  }
+  .me .arm {
+    position: absolute; top: 160px;
+    width: 18px; height: 70px;
+    background: linear-gradient(180deg, #2a3a5a 0%, #1a2540 100%);
     border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s;
   }
-  #scene2-placeholder button:active {
-    background: #d8e2f0;
+  .me .arm.left { left: 18px; transform: rotate(8deg); }
+  .me .arm.right { right: 18px; transform: rotate(-8deg); }
+
+  /* ---------- КНОПКИ СЦЕНЫ 2 ---------- */
+  #scene2 .btn {
+    position: relative;
+    padding: 18px 48px;
+    font-size: 22px;
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: transparent;
+    color: #e8ecf2;
+    border: 2px solid #e8ecf2;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(200,210,230,0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+  #scene2 .btn.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  #scene2 .btn:active {
+    background: #e8ecf2;
     color: #05060a;
+    box-shadow: 0 0 40px rgba(200,210,230,0.5);
+  }
+  #scene2 .btn.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
   }
 </style>
 </head>
@@ -473,10 +678,49 @@
   <div class="fadeout"></div>
 </div>
 
-<!-- Заглушка Сцены 2 -->
-<div id="scene2-placeholder">
-  <p>Сцена 2: здесь будет кнопка<br>«Снять маску»</p>
-  <button onclick="location.reload()">Заново</button>
+<!-- ============================================================
+     СЦЕНА 2
+     ============================================================ -->
+<div id="scene2">
+  <div class="glow"></div>
+
+  <div class="figure">
+    <!-- Дед Мороз -->
+    <div class="santa" id="santa">
+      <div class="pompon"></div>
+      <div class="hat"></div>
+      <div class="face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+      </div>
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+      <div class="body">
+        <div class="belt"></div>
+        <div class="buckle"></div>
+      </div>
+      <div class="beard"></div>
+    </div>
+
+    <!-- Ты -->
+    <div class="me" id="me">
+      <div class="hair"></div>
+      <div class="fringe"></div>
+      <div class="face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+        <div class="mouth"></div>
+      </div>
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+      <div class="body"></div>
+    </div>
+  </div>
+
+  <button class="btn" id="btn-mask">Снять маску</button>
+  <button class="btn" id="btn-shave">Побрить</button>
 </div>
 
 <script>
@@ -557,22 +801,6 @@
   function walk() { slender.classList.add('walking'); }
   function stopWalk() { slender.classList.remove('walking'); }
 
-  // Тайминги (медленнее: переходы left по 2.5s)
-  // 0     — центр (50%)
-  // 3     — начинает идти влево до 20% (за 2.5s, к 5.5 сек)
-  // 7     — пауза
-  // 8     — исчезает
-  // 10    — появляется справа (80%)
-  // 11    — идёт вправо до 85%
-  // 13    — пауза
-  // 14    — исчезает
-  // 16    — появляется слева (20%)
-  // 17    — идёт влево до 15%
-  // 19    — пауза
-  // 20    — ЗАМИРАЕТ + появляются глаза (к 21.2 сек)
-  // 23    — скример
-  // 26.5  — заглушка
-
   setPos(50);
   walk();
 
@@ -587,23 +815,18 @@
   setTimeout(() => { setPos(15); }, 17000);
   setTimeout(() => { stopWalk(); }, 19000);
 
-  // 20 сек: замирает + появляются глаза
   setTimeout(() => {
     slender.classList.remove('walking');
     slender.style.animation = 'none';
     slender.style.transform = 'translateX(-50%)';
-    // глаза появляются плавно (transition 1.2s в CSS)
     eyeLeft.classList.add('visible');
     eyeRight.classList.add('visible');
   }, 20000);
 
-  // 23 сек: скример
   setTimeout(() => {
     document.getElementById('scream').classList.add('active');
-    // звук: два осциллятора — низкий рёв + высокий визг
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      // низкий рёв
       const osc1 = ctx.createOscillator();
       const gain1 = ctx.createGain();
       osc1.type = 'sawtooth';
@@ -616,7 +839,6 @@
       osc1.start();
       osc1.stop(ctx.currentTime + 1.5);
 
-      // высокий визг
       const osc2 = ctx.createOscillator();
       const gain2 = ctx.createGain();
       osc2.type = 'square';
@@ -632,11 +854,47 @@
     if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 400, 100, 300]);
   }, 23000);
 
-  // 26.5 сек: заглушка
+  // ============================================================
+  //  СЦЕНА 2: маска → Дед Мороз → бритьё → ты
+  // ============================================================
+  const screamEl = document.getElementById('scream');
+  const scene2 = document.getElementById('scene2');
+  const santa = document.getElementById('santa');
+  const me = document.getElementById('me');
+  const btnMask = document.getElementById('btn-mask');
+  const btnShave = document.getElementById('btn-shave');
+
+  // 26.5 сек: скример уходит, сцена 2 начинается (пока пустая, с кнопкой)
   setTimeout(() => {
-    document.getElementById('scream').classList.remove('active');
-    document.getElementById('scene2-placeholder').classList.add('active');
+    screamEl.classList.remove('active');
+    scene2.classList.add('active');
+    // кнопка «Снять маску» появляется через 0.5 сек
+    setTimeout(() => btnMask.classList.add('visible'), 500);
   }, 26500);
+
+  // «Снять маску» → появляется Дед Мороз
+  btnMask.addEventListener('click', () => {
+    btnMask.classList.add('hidden');
+    santa.classList.add('visible');
+    // через 1.2 сек появляется кнопка «Побрить»
+    setTimeout(() => btnShave.classList.add('visible'), 1200);
+  });
+
+  // «Побрить» → Дед Мороз исчезает, появляешься ты
+  btnShave.addEventListener('click', () => {
+    btnShave.classList.add('hidden');
+    // борода «улетает» (анимация)
+    const beard = santa.querySelector('.beard');
+    beard.style.transition = 'transform 0.6s ease-in, opacity 0.6s ease-in';
+    beard.style.transform = 'translateX(-50%) translateY(40px) rotate(15deg)';
+    beard.style.opacity = '0';
+
+    // через 0.6 сек — Дед Мороз исчезает, появляешься ты
+    setTimeout(() => {
+      santa.classList.remove('visible');
+      me.classList.add('visible');
+    }, 600);
+  });
 
 })();
 </script>
