@@ -148,8 +148,7 @@
     width: 34px; height: 150px;
     z-index: 2;
     transform: translateX(-50%);
-    transition: left 1.2s ease-in-out, opacity 0.5s ease-in-out,
-                bottom 1.5s ease-in-out, transform 1.5s ease-in-out;
+    transition: left 1.2s ease-in-out, opacity 0.5s ease-in-out;
   }
   .slender.hidden {
     opacity: 0;
@@ -187,15 +186,6 @@
     50% { transform: translateX(-50%) rotate(3deg); }
   }
 
-  .slender.approach {
-    bottom: 6% !important;
-    left: 50% !important;
-    transform: translateX(-50%) scale(6) !important;
-    transition: all 2.4s cubic-bezier(0.7, 0, 0.9, 1) !important;
-    animation: none !important;
-    opacity: 1 !important;
-  }
-
   /* ---------- СКРИМЕР ---------- */
   #scream {
     position: absolute; inset: 0;
@@ -219,7 +209,6 @@
     box-shadow: 0 0 140px rgba(180,190,210,0.35), inset 0 0 60px rgba(0,0,0,0.4);
     transform: scale(1.2);
   }
-  /* глазницы — вытянутые чёрные овалы */
   #scream .face::before, #scream .face::after {
     content: ""; position: absolute; top: 34%;
     width: 18%; height: 26%;
@@ -230,7 +219,6 @@
   #scream .face::before { left: 22%; }
   #scream .face::after { right: 22%; }
 
-  /* рот — тонкая тёмная линия */
   #scream .mouth {
     position: absolute; bottom: 22%; left: 50%;
     width: 36%; height: 2%;
@@ -247,25 +235,6 @@
     60% { transform: translate(-5px,-3px) scale(1.21) rotate(-0.6deg); }
     80% { transform: translate(5px,3px) scale(1.19) rotate(0.6deg); }
     100% { transform: translate(0,0) scale(1.2) rotate(0deg); }
-  }
-
-  #scream .flash {
-    position: absolute; inset: 0;
-    background: #fff;
-    animation: flashWhite 0.35s ease-out;
-    pointer-events: none;
-  }
-  #scream .flash.red {
-    background: #b30000;
-    animation: flashRed 0.6s ease-out 0.35s;
-  }
-  @keyframes flashWhite {
-    0% { opacity: 1; }
-    100% { opacity: 0; }
-  }
-  @keyframes flashRed {
-    0% { opacity: 0.7; }
-    100% { opacity: 0; }
   }
 
   /* затемнение после скримера */
@@ -356,8 +325,6 @@
 <!-- Скример -->
 <div id="scream">
   <div class="face"><div class="mouth"></div></div>
-  <div class="flash"></div>
-  <div class="flash red"></div>
   <div class="fadeout"></div>
 </div>
 
@@ -433,111 +400,56 @@
   }
 
   // ============================================================
-  //  СЛЕНДЕРМЕН — движение по сценарию
+  //  СЛЕНДЕРМЕН — движение по сценарию (без приближения)
   // ============================================================
   const slender = document.getElementById('slender');
 
-  // Вспомогательные функции
-  function setPos(percent) {
-    slender.style.left = percent + '%';
-  }
-  function hide() {
-    slender.classList.add('hidden');
-  }
-  function show() {
-    slender.classList.remove('hidden');
-  }
-  function walk() {
-    slender.classList.add('walking');
-  }
-  function stopWalk() {
-    slender.classList.remove('walking');
-  }
+  function setPos(percent) { slender.style.left = percent + '%'; }
+  function hide() { slender.classList.add('hidden'); }
+  function show() { slender.classList.remove('hidden'); }
+  function walk() { slender.classList.add('walking'); }
+  function stopWalk() { slender.classList.remove('walking'); }
 
-  // Сценарий (время от старта, мс):
-  // 0     — появляется в центре (50%), стоит
-  // 3000  — начинает идти влево → 20%
-  // 7000  — пауза
-  // 8000  — исчезает (ушёл в лес)
-  // 10000 — появляется справа (80%)
-  // 10000 — идёт вправо → 85% (чуть-чуть)
-  // 12000 — пауза
-  // 13000 — исчезает
-  // 15000 — появляется слева (20%)
-  // 15000 — идёт влево → 15%
-  // 17000 — пауза, смотрит на камеру
-  // 19000 — начинает приближение (approach)
-  // 22000 — скример
-  // 25500 — чёрный экран
-  // 27000 — заглушка
+  // 0     — появляется в центре (50%)
+  // 3     — идёт влево до 20%
+  // 7     — пауза
+  // 8     — исчезает
+  // 10    — появляется справа (80%)
+  // 11.5  — идёт вправо до 85%
+  // 12.5  — пауза
+  // 13.5  — исчезает
+  // 15.5  — появляется слева (20%)
+  // 17    — идёт влево до 15%
+  // 18.5  — пауза
+  // 20    — ЗАМИРАЕТ (стоп-анимация, стоит)
+  // 23    — скример
+  // 26.5  — заглушка
 
-  // старт: в центре
   setPos(50);
   walk();
 
-  // 3 сек: идёт влево до 20%
-  setTimeout(() => {
-    setPos(20);
-  }, 3000);
+  setTimeout(() => { setPos(20); }, 3000);
+  setTimeout(() => { stopWalk(); }, 7000);
+  setTimeout(() => { hide(); }, 8000);
+  setTimeout(() => { setPos(80); show(); walk(); }, 10000);
+  setTimeout(() => { setPos(85); }, 11000);
+  setTimeout(() => { stopWalk(); }, 12500);
+  setTimeout(() => { hide(); }, 13500);
+  setTimeout(() => { setPos(20); show(); walk(); }, 15500);
+  setTimeout(() => { setPos(15); }, 17000);
+  setTimeout(() => { stopWalk(); }, 18500);
 
-  // 7 сек: пауза (останавливается)
+  // 20 сек: ЗАМИРАЕТ (убираем анимацию покачивания полностью)
   setTimeout(() => {
-    stopWalk();
-  }, 7000);
-
-  // 8 сек: исчезает
-  setTimeout(() => {
-    hide();
-  }, 8000);
-
-  // 10 сек: появляется справа
-  setTimeout(() => {
-    setPos(80);
-    show();
-    walk();
-  }, 10000);
-
-  // 11.5 сек: идёт вправо до 85%
-  setTimeout(() => {
-    setPos(85);
-  }, 11000);
-
-  // 12.5 сек: пауза
-  setTimeout(() => {
-    stopWalk();
-  }, 12500);
-
-  // 13.5 сек: исчезает
-  setTimeout(() => {
-    hide();
-  }, 13500);
-
-  // 15.5 сек: появляется слева
-  setTimeout(() => {
-    setPos(20);
-    show();
-    walk();
-  }, 15500);
-
-  // 17 сек: идёт влево до 15%
-  setTimeout(() => {
-    setPos(15);
-  }, 17000);
-
-  // 18.5 сек: пауза, смотрит на камеру
-  setTimeout(() => {
-    stopWalk();
-  }, 18500);
-
-  // 20 сек: приближение
-  setTimeout(() => {
-    slender.classList.add('approach');
+    slender.classList.remove('walking');
+    slender.style.animation = 'none';
+    slender.style.transform = 'translateX(-50%)';
   }, 20000);
 
-  // 23 сек: скример
+  // 23 сек: скример (без вспышки)
   setTimeout(() => {
     document.getElementById('scream').classList.add('active');
-    // звук через Web Audio (может не сработать на iPhone без тапа — но пробуем)
+    // звук через Web Audio
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = ctx.createOscillator();
@@ -552,7 +464,6 @@
       osc.start();
       osc.stop(ctx.currentTime + 1.2);
     } catch(e) {}
-    // вибрация
     if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 300, 80, 200]);
   }, 23000);
 
