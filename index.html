@@ -148,11 +148,10 @@
     width: 34px; height: 150px;
     z-index: 2;
     transform: translateX(-50%);
-    transition: left 1.2s ease-in-out, opacity 0.5s ease-in-out;
+    transition: left 2.5s ease-in-out, opacity 0.5s ease-in-out;
   }
-  .slender.hidden {
-    opacity: 0;
-  }
+  .slender.hidden { opacity: 0; }
+
   .slender .body {
     position: absolute; bottom: 0; left: 50%;
     width: 16px; height: 92%;
@@ -176,6 +175,25 @@
     border-radius: 50% 50% 45% 45%;
     transform: translateX(-50%);
     box-shadow: 0 0 10px rgba(230,235,245,0.3);
+    overflow: hidden;
+  }
+
+  /* глаза, появляющиеся перед скримером */
+  .slender .head .eye {
+    position: absolute;
+    top: 40%;
+    width: 5px; height: 7px;
+    background: #000;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in;
+  }
+  .slender .head .eye.left { left: 22%; }
+  .slender .head .eye.right { right: 22%; }
+
+  .slender .head .eye.visible {
+    opacity: 1;
+    box-shadow: 0 0 4px #000, 0 0 8px rgba(0,0,0,0.6);
   }
 
   .slender.walking {
@@ -199,42 +217,158 @@
   #scream.active { display: flex; }
 
   #scream .face {
-    width: 90vmin; height: 110vmin;
-    background:
-      radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.08) 0%, transparent 40%),
-      radial-gradient(ellipse at 50% 60%, #e8ecf2 0%, #b8bcc4 40%, #6a6e76 75%, #2a2e36 100%);
-    border-radius: 45% 45% 40% 40% / 50% 50% 50% 50%;
+    width: 92vmin; height: 112vmin;
     position: relative;
-    animation: screamShake 0.08s infinite;
-    box-shadow: 0 0 140px rgba(180,190,210,0.35), inset 0 0 60px rgba(0,0,0,0.4);
     transform: scale(1.2);
+    animation: screamShake 0.06s infinite;
+    opacity: 0;
   }
-  #scream .face::before, #scream .face::after {
-    content: ""; position: absolute; top: 34%;
-    width: 18%; height: 26%;
-    background: radial-gradient(ellipse at 50% 50%, #000 0%, #000 70%, transparent 100%);
-    border-radius: 50%;
-    filter: blur(1px);
+  #scream.active .face {
+    animation: screamAppear 0.25s ease-out forwards,
+               screamShake 0.06s infinite 0.25s,
+               screamPulse 1.2s ease-in-out infinite 0.25s;
   }
-  #scream .face::before { left: 22%; }
-  #scream .face::after { right: 22%; }
 
-  #scream .mouth {
-    position: absolute; bottom: 22%; left: 50%;
-    width: 36%; height: 2%;
-    background: #1a1a1a;
+  /* «мясо» лица */
+  #scream .face .skin {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 25%, rgba(120,40,40,0.15) 0%, transparent 40%),
+      radial-gradient(ellipse at 70% 30%, rgba(100,30,30,0.12) 0%, transparent 35%),
+      radial-gradient(ellipse at 50% 50%, #d8dcd8 0%, #b8bcb4 35%, #8a8e86 65%, #4a4e46 100%);
+    border-radius: 44% 44% 42% 42% / 50% 50% 52% 52%;
+    box-shadow:
+      inset 0 0 80px rgba(0,0,0,0.6),
+      inset 0 -40px 60px rgba(0,0,0,0.5),
+      0 0 140px rgba(120,130,140,0.3);
+  }
+
+  /* тёмные прожилки */
+  #scream .face .skin::before {
+    content: ""; position: absolute; inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(115deg, transparent 40%, rgba(30,20,20,0.15) 41%, transparent 42%),
+      linear-gradient(65deg, transparent 55%, rgba(30,20,20,0.12) 56%, transparent 57%),
+      linear-gradient(150deg, transparent 30%, rgba(20,15,15,0.18) 31%, transparent 32%),
+      linear-gradient(20deg, transparent 60%, rgba(30,20,20,0.1) 61%, transparent 62%);
+  }
+
+  /* трещины */
+  #scream .face .crack1, #scream .face .crack2, #scream .face .crack3 {
+    position: absolute;
+    background: rgba(10,8,8,0.7);
+    box-shadow: 0 0 2px rgba(0,0,0,0.8);
+  }
+  #scream .face .crack1 { top: 8%; left: 42%; width: 1.5px; height: 18%; transform: rotate(15deg); }
+  #scream .face .crack2 { top: 62%; left: 30%; width: 1.5px; height: 22%; transform: rotate(-25deg); }
+  #scream .face .crack3 { top: 55%; right: 32%; width: 1.5px; height: 16%; transform: rotate(40deg); }
+
+  /* глазницы */
+  #scream .face .socket {
+    position: absolute; top: 30%;
+    width: 20%; height: 22%;
+    background: radial-gradient(ellipse at 50% 50%, #000 0%, #000 55%, #1a0505 75%, transparent 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 0 20px #000, 0 0 30px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+  #scream .face .socket.left { left: 18%; }
+  #scream .face .socket.right { right: 18%; }
+
+  /* красное свечение внутри глазниц */
+  #scream .face .socket::before {
+    content: ""; position: absolute;
+    top: 50%; left: 50%;
+    width: 50%; height: 50%;
+    transform: translate(-50%,-50%);
+    background: radial-gradient(circle, #ff1a1a 0%, #8a0000 50%, transparent 75%);
+    border-radius: 50%;
+    animation: eyeGlow 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes eyeGlow {
+    0% { opacity: 0.4; transform: translate(-50%,-50%) scale(0.9); }
+    100% { opacity: 0.9; transform: translate(-50%,-50%) scale(1.1); }
+  }
+
+  /* зрачок-точка в глазнице */
+  #scream .face .socket::after {
+    content: ""; position: absolute;
+    top: 50%; left: 50%;
+    width: 18%; height: 18%;
+    transform: translate(-50%,-50%);
+    background: #000;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #000;
+  }
+
+  /* широкая пасть */
+  #scream .face .mouth {
+    position: absolute;
+    bottom: 18%; left: 50%;
+    width: 56%; height: 22%;
     transform: translateX(-50%);
-    border-radius: 50%;
-    box-shadow: 0 0 6px rgba(0,0,0,0.6);
+    background: radial-gradient(ellipse at 50% 50%, #000 0%, #0a0000 60%, #1a0000 100%);
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    box-shadow: inset 0 0 30px #000, 0 0 20px rgba(0,0,0,0.9);
+    overflow: hidden;
   }
 
+  /* зубы сверху */
+  #scream .face .mouth::before {
+    content: ""; position: absolute;
+    top: -2%; left: 0; right: 0;
+    height: 45%;
+    background:
+      repeating-linear-gradient(90deg,
+        transparent 0%, transparent 3%,
+        #d8d4c8 3%, #d8d4c8 9%,
+        transparent 9%, transparent 11%);
+    clip-path: polygon(
+      0 0, 100% 0, 100% 100%,
+      95% 60%, 90% 100%, 85% 55%, 80% 100%, 75% 50%,
+      70% 100%, 65% 55%, 60% 100%, 55% 50%, 50% 100%,
+      45% 55%, 40% 100%, 35% 50%, 30% 100%, 25% 55%,
+      20% 100%, 15% 50%, 10% 100%, 5% 55%, 0 100%
+    );
+  }
+
+  /* зубы снизу */
+  #scream .face .mouth::after {
+    content: ""; position: absolute;
+    bottom: -2%; left: 0; right: 0;
+    height: 40%;
+    background:
+      repeating-linear-gradient(90deg,
+        transparent 0%, transparent 3%,
+        #c8c4b8 3%, #c8c4b8 8%,
+        transparent 8%, transparent 10%);
+    clip-path: polygon(
+      0 100%, 100% 100%, 100% 0,
+      95% 40%, 90% 0, 85% 45%, 80% 0, 75% 50%,
+      70% 0, 65% 45%, 60% 0, 55% 50%, 50% 0,
+      45% 45%, 40% 0, 35% 50%, 30% 0, 25% 45%,
+      20% 0, 15% 50%, 10% 0, 5% 45%, 0 0
+    );
+  }
+
+  @keyframes screamAppear {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
   @keyframes screamShake {
     0% { transform: translate(0,0) scale(1.2) rotate(0deg); }
-    20% { transform: translate(-6px,4px) scale(1.22) rotate(-1deg); }
-    40% { transform: translate(6px,-4px) scale(1.18) rotate(1deg); }
-    60% { transform: translate(-5px,-3px) scale(1.21) rotate(-0.6deg); }
-    80% { transform: translate(5px,3px) scale(1.19) rotate(0.6deg); }
+    15% { transform: translate(-10px,6px) scale(1.23) rotate(-1.2deg); }
+    30% { transform: translate(10px,-6px) scale(1.18) rotate(1.2deg); }
+    45% { transform: translate(-8px,-5px) scale(1.22) rotate(-0.8deg); }
+    60% { transform: translate(8px,5px) scale(1.19) rotate(0.8deg); }
+    75% { transform: translate(-6px,4px) scale(1.21) rotate(-0.5deg); }
+    90% { transform: translate(6px,-4px) scale(1.19) rotate(0.5deg); }
     100% { transform: translate(0,0) scale(1.2) rotate(0deg); }
+  }
+  @keyframes screamPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.15); }
   }
 
   /* затемнение после скримера */
@@ -295,7 +429,10 @@
     <div class="body"></div>
     <div class="arm left"></div>
     <div class="arm right"></div>
-    <div class="head"></div>
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+    </div>
   </div>
 
   <div id="trees-mid"></div>
@@ -324,7 +461,15 @@
 
 <!-- Скример -->
 <div id="scream">
-  <div class="face"><div class="mouth"></div></div>
+  <div class="face">
+    <div class="skin"></div>
+    <div class="crack1"></div>
+    <div class="crack2"></div>
+    <div class="crack3"></div>
+    <div class="socket left"></div>
+    <div class="socket right"></div>
+    <div class="mouth"></div>
+  </div>
   <div class="fadeout"></div>
 </div>
 
@@ -400,9 +545,11 @@
   }
 
   // ============================================================
-  //  СЛЕНДЕРМЕН — движение по сценарию (без приближения)
+  //  СЛЕНДЕРМЕН
   // ============================================================
   const slender = document.getElementById('slender');
+  const eyeLeft = slender.querySelector('.eye.left');
+  const eyeRight = slender.querySelector('.eye.right');
 
   function setPos(percent) { slender.style.left = percent + '%'; }
   function hide() { slender.classList.add('hidden'); }
@@ -410,18 +557,19 @@
   function walk() { slender.classList.add('walking'); }
   function stopWalk() { slender.classList.remove('walking'); }
 
-  // 0     — появляется в центре (50%)
-  // 3     — идёт влево до 20%
+  // Тайминги (медленнее: переходы left по 2.5s)
+  // 0     — центр (50%)
+  // 3     — начинает идти влево до 20% (за 2.5s, к 5.5 сек)
   // 7     — пауза
   // 8     — исчезает
   // 10    — появляется справа (80%)
-  // 11.5  — идёт вправо до 85%
-  // 12.5  — пауза
-  // 13.5  — исчезает
-  // 15.5  — появляется слева (20%)
+  // 11    — идёт вправо до 85%
+  // 13    — пауза
+  // 14    — исчезает
+  // 16    — появляется слева (20%)
   // 17    — идёт влево до 15%
-  // 18.5  — пауза
-  // 20    — ЗАМИРАЕТ (стоп-анимация, стоит)
+  // 19    — пауза
+  // 20    — ЗАМИРАЕТ + появляются глаза (к 21.2 сек)
   // 23    — скример
   // 26.5  — заглушка
 
@@ -433,41 +581,58 @@
   setTimeout(() => { hide(); }, 8000);
   setTimeout(() => { setPos(80); show(); walk(); }, 10000);
   setTimeout(() => { setPos(85); }, 11000);
-  setTimeout(() => { stopWalk(); }, 12500);
-  setTimeout(() => { hide(); }, 13500);
-  setTimeout(() => { setPos(20); show(); walk(); }, 15500);
+  setTimeout(() => { stopWalk(); }, 13000);
+  setTimeout(() => { hide(); }, 14000);
+  setTimeout(() => { setPos(20); show(); walk(); }, 16000);
   setTimeout(() => { setPos(15); }, 17000);
-  setTimeout(() => { stopWalk(); }, 18500);
+  setTimeout(() => { stopWalk(); }, 19000);
 
-  // 20 сек: ЗАМИРАЕТ (убираем анимацию покачивания полностью)
+  // 20 сек: замирает + появляются глаза
   setTimeout(() => {
     slender.classList.remove('walking');
     slender.style.animation = 'none';
     slender.style.transform = 'translateX(-50%)';
+    // глаза появляются плавно (transition 1.2s в CSS)
+    eyeLeft.classList.add('visible');
+    eyeRight.classList.add('visible');
   }, 20000);
 
-  // 23 сек: скример (без вспышки)
+  // 23 сек: скример
   setTimeout(() => {
     document.getElementById('scream').classList.add('active');
-    // звук через Web Audio
+    // звук: два осциллятора — низкий рёв + высокий визг
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(120, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 1.2);
-      gain.gain.setValueAtTime(0.3, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 1.2);
+      // низкий рёв
+      const osc1 = ctx.createOscillator();
+      const gain1 = ctx.createGain();
+      osc1.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(140, ctx.currentTime);
+      osc1.frequency.exponentialRampToValueAtTime(35, ctx.currentTime + 1.5);
+      gain1.gain.setValueAtTime(0.45, ctx.currentTime);
+      gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+      osc1.connect(gain1);
+      gain1.connect(ctx.destination);
+      osc1.start();
+      osc1.stop(ctx.currentTime + 1.5);
+
+      // высокий визг
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.type = 'square';
+      osc2.frequency.setValueAtTime(1800, ctx.currentTime);
+      osc2.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + 1.0);
+      gain2.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.0);
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.start();
+      osc2.stop(ctx.currentTime + 1.0);
     } catch(e) {}
-    if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 300, 80, 200]);
+    if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 400, 100, 300]);
   }, 23000);
 
-  // 26.5 сек: убрать скример, показать заглушку
+  // 26.5 сек: заглушка
   setTimeout(() => {
     document.getElementById('scream').classList.remove('active');
     document.getElementById('scene2-placeholder').classList.add('active');
