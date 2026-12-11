@@ -932,7 +932,7 @@
   }
 
   /* ============================================================
-     СЦЕНА 3 — ЛАБИРИНТ 9×9
+     СЦЕНА 3 — ЛАБИРИНТ 11×11
      ============================================================ */
   #maze-scene {
     position: absolute; inset: 0;
@@ -970,18 +970,17 @@
     opacity: 0.5;
   }
 
-  /* надпись сверху */
   #maze-scene .maze-title {
     position: absolute;
-    top: 4%;
+    top: 3%;
     left: 50%;
     transform: translateX(-50%) translateY(-10px);
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: 0.5px;
     color: #ffe8a0;
     text-align: center;
-    padding: 10px 22px;
+    padding: 9px 20px;
     background: rgba(40,10,10,0.9);
     border: 1px solid rgba(255,200,100,0.5);
     border-radius: 10px;
@@ -996,67 +995,86 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  /* поле лабиринта 9×9 */
-  #maze-scene .maze {
+  /* поле лабиринта */
+  #maze-scene .maze-wrap {
     position: relative;
-    width: 90vw;
-    max-width: 500px;
-    height: 90vw;
-    max-height: 500px;
+    width: 92vw;
+    max-width: 480px;
+    aspect-ratio: 1 / 1;
+    margin-top: 60px;
+    touch-action: none;
     z-index: 2;
-    margin-top: 40px;
-    /* базовая сетка */
-    display: grid;
-    grid-template-columns: repeat(9, 1fr);
-    grid-template-rows: repeat(9, 1fr);
-    gap: 0;
-    background: #2a0808;
+  }
+
+  #maze-scene .floor {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 50%, #2a0a0a 0%, #1a0505 100%);
     border: 3px solid #c8a060;
     border-radius: 6px;
     box-shadow: 0 0 40px rgba(200,160,96,0.3), inset 0 0 60px rgba(0,0,0,0.6);
     overflow: hidden;
-    touch-action: none;
+  }
+  #maze-scene .grid-lines {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg,
+        transparent 0%, transparent calc(100% / 11 - 1px),
+        rgba(200,160,96,0.10) calc(100% / 11 - 1px), rgba(200,160,96,0.10) calc(100% / 11),
+        transparent calc(100% / 11)),
+      repeating-linear-gradient(0deg,
+        transparent 0%, transparent calc(100% / 11 - 1px),
+        rgba(200,160,96,0.10) calc(100% / 11 - 1px), rgba(200,160,96,0.10) calc(100% / 11),
+        transparent calc(100% / 11));
+    pointer-events: none;
   }
 
-  /* клетка лабиринта */
-  #maze-scene .cell {
-    position: relative;
-    border: none;
-  }
-  /* стена */
-  #maze-scene .cell.wall {
-    background: linear-gradient(135deg, #c8a060 0%, #8a6a30 100%);
-    box-shadow: inset 0 0 8px rgba(0,0,0,0.4), 0 0 4px rgba(200,160,96,0.4);
+  #maze-scene .wall-h, #maze-scene .wall-v {
+    position: absolute;
+    background: linear-gradient(90deg, #e8c888 0%, #b89050 50%, #8a6a30 100%);
     border-radius: 2px;
+    box-shadow: 0 0 6px rgba(200,160,96,0.6), inset 0 1px 1px rgba(255,255,255,0.3);
+    z-index: 3;
   }
-  /* проход */
-  #maze-scene .cell.path {
-    background: #1a0505;
+  #maze-scene .wall-h {
+    height: 3px;
+    transform: translateY(-50%);
   }
-  /* выход (клетка с козликом) */
-  #maze-scene .cell.exit {
-    background: radial-gradient(circle at 50% 50%, rgba(255,120,50,0.3) 0%, rgba(26,5,5,1) 70%);
-  }
-  /* вход (старт) */
-  #maze-scene .cell.entrance {
-    background: radial-gradient(circle at 50% 50%, rgba(255,200,100,0.2) 0%, rgba(26,5,5,1) 70%);
+  #maze-scene .wall-v {
+    width: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #e8c888 0%, #b89050 50%, #8a6a30 100%);
   }
 
-  /* КОЗЛИК (на выходе) */
+  #maze-scene .entrance-mark, #maze-scene .exit-mark {
+    position: absolute;
+    width: calc(100% / 11);
+    height: 3px;
+    background: #1a0505;
+    z-index: 4;
+    box-shadow: 0 0 10px rgba(255,200,100,0.4);
+  }
+  #maze-scene .entrance-mark {
+    bottom: -1.5px;
+    left: calc(100% / 11 * 5);
+  }
+  #maze-scene .exit-mark {
+    top: -1.5px;
+    left: calc(100% / 11 * 5);
+  }
+
+  /* КОЗЛИК */
   #maze-scene .goat {
     position: absolute;
-    top: 6%;
-    left: 50%;
     width: 34px;
     height: 40px;
-    transform: translateX(-50%);
     z-index: 6;
     animation: goatFloat 1.6s ease-in-out infinite alternate;
     pointer-events: none;
   }
   @keyframes goatFloat {
-    0% { transform: translateX(-50%) translateY(0) scale(1); }
-    100% { transform: translateX(-50%) translateY(-6px) scale(1.03); }
+    0% { transform: translate(-50%, -50%) translateY(0) scale(1); }
+    100% { transform: translate(-50%, -50%) translateY(-4px) scale(1.03); }
   }
 
   #maze-scene .goat .goat-body {
@@ -1180,13 +1198,13 @@
     100% { transform: scale(1.15); opacity: 0.85; }
   }
 
-  /* ---------- ПАРА: держатся за руки (ладони вместе) ---------- */
+  /* ---------- ПАРА ---------- */
   #maze-scene .couple {
     position: absolute;
-    width: 60px;
-    height: 50px;
+    width: 56px;
+    height: 46px;
     z-index: 8;
-    transition: left 0.25s ease, top 0.25s ease;
+    transition: left 0.22s ease, top 0.22s ease;
     pointer-events: none;
     animation: coupleSway 2s ease-in-out infinite alternate;
   }
@@ -1195,96 +1213,90 @@
     100% { transform: translate(-50%, -50%) translateY(-2px); }
   }
 
-  /* ты */
   #maze-scene .couple .you {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 24px;
-    height: 42px;
+    width: 22px;
+    height: 38px;
   }
   #maze-scene .couple .you::before {
     content: ""; position: absolute; bottom: 0; left: 50%;
-    width: 14px; height: 28px;
+    width: 13px; height: 26px;
     background: #1a2a4a;
-    border-radius: 7px 7px 2px 2px;
+    border-radius: 6px 6px 2px 2px;
     transform: translateX(-50%);
   }
   #maze-scene .couple .you::after {
     content: ""; position: absolute; top: 0; left: 50%;
-    width: 14px; height: 16px;
+    width: 13px; height: 15px;
     background: #e0c0a0;
     border-radius: 50% 50% 45% 45%;
     transform: translateX(-50%);
     box-shadow: inset 0 -3px 4px rgba(0,0,0,0.3);
   }
-  /* рука тебя — к центру */
   #maze-scene .couple .you .arm-r {
     position: absolute;
-    bottom: 18px;
+    bottom: 16px;
     right: -2px;
-    width: 12px;
-    height: 4px;
+    width: 11px;
+    height: 3px;
     background: linear-gradient(90deg, #1a2a4a 0%, #e0c0a0 100%);
     border-radius: 2px;
     transform: rotate(-10deg);
     z-index: 2;
   }
 
-  /* Настя */
   #maze-scene .couple .nastya {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 24px;
-    height: 42px;
+    width: 22px;
+    height: 38px;
   }
   #maze-scene .couple .nastya::before {
     content: ""; position: absolute; bottom: 0; left: 50%;
-    width: 14px; height: 28px;
+    width: 13px; height: 26px;
     background: #5a1a3a;
-    border-radius: 7px 7px 2px 2px;
+    border-radius: 6px 6px 2px 2px;
     transform: translateX(-50%);
   }
   #maze-scene .couple .nastya::after {
     content: ""; position: absolute; top: 0; left: 50%;
-    width: 16px; height: 20px;
+    width: 15px; height: 19px;
     background: #1a0a10;
     border-radius: 50% 50% 45% 45%;
     transform: translateX(-50%);
     box-shadow: inset 0 -3px 4px rgba(0,0,0,0.3), 0 0 0 2px #1a0a10;
   }
-  /* рука Насти — к центру */
   #maze-scene .couple .nastya .arm-l {
     position: absolute;
-    bottom: 18px;
+    bottom: 16px;
     left: -2px;
-    width: 12px;
-    height: 4px;
+    width: 11px;
+    height: 3px;
     background: linear-gradient(90deg, #e0c0a0 0%, #5a1a3a 100%);
     border-radius: 2px;
     transform: rotate(10deg);
     z-index: 2;
   }
 
-  /* СОЕДИНЁННЫЕ ЛАДОНИ (в центре, вместе) */
   #maze-scene .couple .hands {
     position: absolute;
-    bottom: 16px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
-    width: 14px;
-    height: 12px;
+    width: 13px;
+    height: 11px;
     z-index: 3;
   }
-  /* две ладони, соприкасающиеся */
   #maze-scene .couple .hands::before,
   #maze-scene .couple .hands::after {
     content: "";
     position: absolute;
     bottom: 0;
-    width: 8px;
-    height: 10px;
+    width: 7px;
+    height: 9px;
     background: radial-gradient(circle at 40% 40%, #f0d0b0 0%, #d0b090 100%);
     border-radius: 50% 50% 45% 45%;
     box-shadow: 0 0 4px rgba(255,200,150,0.6);
@@ -1303,18 +1315,20 @@
     bottom: 3%;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.3px;
     color: #ffe8a0;
     text-align: center;
-    padding: 9px 18px;
+    padding: 9px 16px;
     background: rgba(40,10,10,0.9);
     border: 1px solid rgba(255,200,100,0.4);
     border-radius: 10px;
     box-shadow: 0 0 20px rgba(255,180,80,0.2);
     z-index: 10;
-    white-space: nowrap;
+    white-space: normal;
+    max-width: 88vw;
+    line-height: 1.4;
     opacity: 0;
     transition: opacity 0.8s ease 0.5s;
   }
@@ -1322,7 +1336,6 @@
     opacity: 1;
   }
 
-  /* заглушка победы */
   #maze-scene .win-overlay {
     position: absolute; inset: 0;
     background: rgba(10,5,5,0.92);
@@ -1459,17 +1472,22 @@
 <!-- ЗАТУХАНИЕ -->
 <div id="fadeout"></div>
 
-<!-- СЦЕНА 3: ЛАБИРИНТ 9×9 -->
+<!-- СЦЕНА 3: ЛАБИРИНТ 11×11 -->
 <div id="maze-scene">
   <div class="box-wall"></div>
 
   <div class="maze-title">Нас засосало в коробку!</div>
 
-  <div class="maze" id="maze">
-    <!-- клетки генерируются в JS -->
+  <div class="maze-wrap" id="maze-wrap">
+    <div class="floor" id="floor">
+      <div class="grid-lines"></div>
+      <div class="entrance-mark"></div>
+      <div class="exit-mark"></div>
+      <!-- стены, козлик и пара добавляются в JS -->
+    </div>
   </div>
 
-  <div class="maze-label">Чтобы выбраться из коробки — догоните козлика</div>
+  <div class="maze-label">Чтобы выбраться из коробки —<br>догоните козлика</div>
 
   <div class="win-overlay" id="win-overlay">
     <p>Вы дошли до козлика!</p>
@@ -1724,45 +1742,191 @@
   });
 
   // ============================================================
-  //  ЛАБИРИНТ 9×9
+  //  ЛАБИРИНТ 11×11 — сложный, извилистый
   // ============================================================
-  // 0 = проход, 1 = стена
-  // Вход — [8][4] (низ, центр), выход — [0][4] (верх, центр)
-  // Лабиринт с гарантированным путём от входа к выходу
-  const MAZE = [
-    [1,1,1,1,0,1,1,1,1],
-    [1,0,0,0,0,0,0,0,1],
-    [1,0,1,1,1,1,1,0,1],
-    [1,0,1,0,0,0,1,0,1],
-    [1,0,1,0,1,0,1,0,1],
-    [1,0,1,0,1,0,1,0,1],
-    [1,0,1,0,1,0,1,0,1],
-    [1,0,0,0,1,0,0,0,1],
-    [1,1,1,1,0,1,1,1,1]
-  ];
-  const START = { row: 8, col: 4 };
-  const EXIT  = { row: 0, col: 4 };
+  const N = 11;
+  const START = { row: N - 1, col: Math.floor(N / 2) }; // низ, центр (5)
+  const EXIT  = { row: 0, col: Math.floor(N / 2) };     // верх, центр (5)
 
-  const mazeEl = document.getElementById('maze');
-  const winOverlay = document.getElementById('win-overlay');
+  // Генерация лабиринта DFS с приоритетом поворотов
+  // Возвращает walls[r][c] = {top, right, bottom, left}
+  function generateMaze() {
+    // инициализация: все стены есть
+    const w = [];
+    for (let r = 0; r < N; r++) {
+      w[r] = [];
+      for (let c = 0; c < N; c++) {
+        w[r][c] = { top: true, right: true, bottom: true, left: true };
+      }
+    }
 
-  // строим клетки
-  let cells = [];
-  for (let r = 0; r < 9; r++) {
-    cells[r] = [];
-    for (let c = 0; c < 9; c++) {
-      const cell = document.createElement('div');
-      cell.className = 'cell ' + (MAZE[r][c] === 1 ? 'wall' : 'path');
-      if (r === START.row && c === START.col) cell.classList.add('entrance');
-      if (r === EXIT.row && c === EXIT.col) cell.classList.add('exit');
-      mazeEl.appendChild(cell);
-      cells[r][c] = cell;
+    const visited = [];
+    for (let r = 0; r < N; r++) {
+      visited[r] = [];
+      for (let c = 0; c < N; c++) visited[r][c] = false;
+    }
+
+    // стек хранит {row, col, dir} — dir: направление, откуда пришли (dr,dc)
+    // начинаем с выхода (чтобы путь к старту был длинным)
+    const startGen = { row: EXIT.row, col: EXIT.col };
+    const stack = [{ row: startGen.row, col: startGen.col, dir: null }];
+    visited[startGen.row][startGen.col] = true;
+
+    const dirs = [
+      { dr: -1, dc: 0, wall: 'top', opposite: 'bottom' },
+      { dr: 1,  dc: 0, wall: 'bottom', opposite: 'top' },
+      { dr: 0,  dc: -1, wall: 'left', opposite: 'right' },
+      { dr: 0,  dc: 1, wall: 'right', opposite: 'left' }
+    ];
+
+    while (stack.length > 0) {
+      const cur = stack[stack.length - 1];
+
+      // собираем непосещённых соседей
+      const neighbors = [];
+      for (const d of dirs) {
+        const nr = cur.row + d.dr;
+        const nc = cur.col + d.dc;
+        if (nr >= 0 && nr < N && nc >= 0 && nc < N && !visited[nr][nc]) {
+          neighbors.push({ r: nr, c: nc, dir: d });
+        }
+      }
+
+      if (neighbors.length === 0) {
+        stack.pop();
+      } else {
+        // приоритет: сначала те, что меняют направление (поворот)
+        // cur.dir — предыдущее направление (dr,dc) или null
+        let pick;
+        if (cur.dir) {
+          // «прямые» — те, у кого d.dr === cur.dir.dr && d.dc === cur.dir.dc
+          const straight = neighbors.filter(n =>
+            n.dir.dr === cur.dir.dr && n.dir.dc === cur.dir.dc
+          );
+          const turns = neighbors.filter(n =>
+            !(n.dir.dr === cur.dir.dr && n.dir.dc === cur.dir.dc)
+          );
+          // 80% шанс повернуть, 20% — идти прямо
+          if (turns.length > 0 && (Math.random() < 0.8 || straight.length === 0)) {
+            pick = turns[Math.floor(Math.random() * turns.length)];
+          } else {
+            pick = straight[Math.floor(Math.random() * straight.length)];
+          }
+        } else {
+          pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+        }
+
+        // прорубаем стену
+        w[cur.row][cur.col][pick.dir.wall] = false;
+        w[pick.r][pick.c][pick.dir.opposite] = false;
+        visited[pick.r][pick.c] = true;
+        stack.push({ row: pick.r, col: pick.c, dir: pick.dir });
+      }
+    }
+
+    return w;
+  }
+
+  // длина пути от START до EXIT (BFS по проходам)
+  function pathLength(walls) {
+    const dist = [];
+    for (let r = 0; r < N; r++) {
+      dist[r] = [];
+      for (let c = 0; c < N; c++) dist[r][c] = -1;
+    }
+    const queue = [START];
+    dist[START.row][START.col] = 0;
+    let head = 0;
+    while (head < queue.length) {
+      const cur = queue[head++];
+      if (cur.row === EXIT.row && cur.col === EXIT.col) {
+        return dist[cur.row][cur.col];
+      }
+      const cell = walls[cur.row][cur.col];
+      const moves = [];
+      if (!cell.top && cur.row > 0) moves.push({ r: cur.row - 1, c: cur.col });
+      if (!cell.bottom && cur.row < N - 1) moves.push({ r: cur.row + 1, c: cur.col });
+      if (!cell.left && cur.col > 0) moves.push({ r: cur.row, c: cur.col - 1 });
+      if (!cell.right && cur.col < N - 1) moves.push({ r: cur.row, c: cur.col + 1 });
+      for (const m of moves) {
+        if (dist[m.r][m.c] === -1) {
+          dist[m.r][m.c] = dist[cur.row][cur.col] + 1;
+          queue.push(m);
+        }
+      }
+    }
+    return -1;
+  }
+
+  // генерируем, пока путь не станет достаточно длинным
+  // максимум клеток: N*N - 1 = 120
+  // хотим путь хотя бы 60% от максимума (72+)
+  let walls;
+  let bestWalls = null;
+  let bestLen = 0;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const w = generateMaze();
+    const len = pathLength(w);
+    if (len > bestLen) {
+      bestLen = len;
+      bestWalls = w;
+    }
+    if (len >= 72) break; // достаточно сложно
+  }
+  walls = bestWalls;
+
+  // убедимся, что вход и выход открыты (на случай, если DFS не тронул)
+  walls[START.row][START.col].bottom = false;
+  walls[EXIT.row][EXIT.col].top = false;
+
+  // ---------- отрисовка ----------
+  const floor = document.getElementById('floor');
+  const cellSize = 100 / N;
+
+  // горизонтальные стены (top каждой клетки) и вертикальные (left каждой клетки)
+  // правые — только у последнего столбца, нижние — только у последнего ряда
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      if (walls[r][c].top) {
+        const wall = document.createElement('div');
+        wall.className = 'wall-h';
+        wall.style.top = (r * cellSize) + '%';
+        wall.style.left = (c * cellSize) + '%';
+        wall.style.width = cellSize + '%';
+        floor.appendChild(wall);
+      }
+      if (walls[r][c].left) {
+        const wall = document.createElement('div');
+        wall.className = 'wall-v';
+        wall.style.top = (r * cellSize) + '%';
+        wall.style.left = (c * cellSize) + '%';
+        wall.style.height = cellSize + '%';
+        floor.appendChild(wall);
+      }
+      if (c === N - 1 && walls[r][c].right) {
+        const wall = document.createElement('div');
+        wall.className = 'wall-v';
+        wall.style.top = (r * cellSize) + '%';
+        wall.style.left = ((c + 1) * cellSize) + '%';
+        wall.style.height = cellSize + '%';
+        floor.appendChild(wall);
+      }
+      if (r === N - 1 && walls[r][c].bottom) {
+        const wall = document.createElement('div');
+        wall.className = 'wall-h';
+        wall.style.top = ((r + 1) * cellSize) + '%';
+        wall.style.left = (c * cellSize) + '%';
+        wall.style.width = cellSize + '%';
+        floor.appendChild(wall);
+      }
     }
   }
 
   // козлик на выходе
   const goat = document.createElement('div');
   goat.className = 'goat';
+  goat.style.left = ((EXIT.col + 0.5) * cellSize) + '%';
+  goat.style.top = ((EXIT.row + 0.5) * cellSize) + '%';
   goat.innerHTML = `
     <div class="goat-aura"></div>
     <div class="leg l1"></div>
@@ -1781,9 +1945,9 @@
       <div class="goatee"></div>
     </div>
   `;
-  mazeEl.appendChild(goat);
+  floor.appendChild(goat);
 
-  // пара (держится за руки)
+  // пара
   const couple = document.createElement('div');
   couple.className = 'couple';
   couple.innerHTML = `
@@ -1791,80 +1955,70 @@
     <div class="hands"></div>
     <div class="nastya"><div class="arm-l"></div></div>
   `;
-  mazeEl.appendChild(couple);
+  floor.appendChild(couple);
 
-  // текущая позиция (клетка)
   let pos = { row: START.row, col: START.col };
   let won = false;
 
-  // пересчитать позицию пары в пикселях
   function updateCouplePosition() {
-    const cellW = 100 / 9; // % ширины
-    const cellH = 100 / 9; // % высоты
-    // центр клетки
-    const left = (pos.col + 0.5) * cellW;
-    const top = (pos.row + 0.5) * cellH;
+    const left = (pos.col + 0.5) * cellSize;
+    const top = (pos.row + 0.5) * cellSize;
     couple.style.left = left + '%';
     couple.style.top = top + '%';
   }
   updateCouplePosition();
 
-  // проверка: можно ли пойти в клетку
-  function canMove(row, col) {
-    if (row < 0 || row >= 9 || col < 0 || col >= 9) return false;
-    return MAZE[row][col] === 0;
-  }
-
-  // движение
-  function tryMove(dRow, dCol) {
+  function tryMove(dr, dc) {
     if (won) return;
-    const newRow = pos.row + dRow;
-    const newCol = pos.col + dCol;
-    if (canMove(newRow, newCol)) {
-      pos.row = newRow;
-      pos.col = newCol;
-      updateCouplePosition();
-      if (navigator.vibrate) navigator.vibrate(15);
-      // проверка победы
-      if (pos.row === EXIT.row && pos.col === EXIT.col) {
-        won = true;
-        setTimeout(() => {
-          winOverlay.classList.add('active');
-        }, 300);
-      }
+    const nr = pos.row + dr;
+    const nc = pos.col + dc;
+    if (nr < 0 || nr >= N || nc < 0 || nc >= N) return;
+
+    if (dr === -1 && walls[pos.row][pos.col].top) return;
+    if (dr === 1  && walls[pos.row][pos.col].bottom) return;
+    if (dc === -1 && walls[pos.row][pos.col].left) return;
+    if (dc === 1  && walls[pos.row][pos.col].right) return;
+
+    pos.row = nr;
+    pos.col = nc;
+    updateCouplePosition();
+    if (navigator.vibrate) navigator.vibrate(15);
+
+    if (pos.row === EXIT.row && pos.col === EXIT.col) {
+      won = true;
+      setTimeout(() => document.getElementById('win-overlay').classList.add('active'), 300);
     }
   }
 
   // свайпы
   let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
-  mazeEl.addEventListener('touchstart', (e) => {
+  const mazeWrap = document.getElementById('maze-wrap');
+  mazeWrap.addEventListener('touchstart', (e) => {
     const t = e.touches[0];
     touchStartX = t.clientX;
     touchStartY = t.clientY;
     touchStartTime = Date.now();
   }, { passive: true });
 
-  mazeEl.addEventListener('touchend', (e) => {
+  mazeWrap.addEventListener('touchend', (e) => {
     if (won) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStartX;
     const dy = t.clientY - touchStartY;
     const dt = Date.now() - touchStartTime;
-    if (dt > 800) return; // слишком долго — не свайп
+    if (dt > 800) return;
     const absX = Math.abs(dx), absY = Math.abs(dy);
-    if (Math.max(absX, absY) < 25) return; // слишком короткий
+    if (Math.max(absX, absY) < 25) return;
     if (absX > absY) {
-      // горизонтальный
       if (dx > 0) tryMove(0, 1);
       else tryMove(0, -1);
     } else {
-      // вертикальный
       if (dy > 0) tryMove(1, 0);
       else tryMove(-1, 0);
     }
   }, { passive: true });
 
-  // клавиатура (для теста на ПК)
+  // клавиатура
   window.addEventListener('keydown', (e) => {
     if (!mazeScene.classList.contains('active')) return;
     if (e.key === 'ArrowUp') { e.preventDefault(); tryMove(-1, 0); }
