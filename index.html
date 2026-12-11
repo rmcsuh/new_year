@@ -18,7 +18,7 @@
     background: linear-gradient(180deg, #05060a 0%, #0a0f1a 40%, #0d1524 70%, #101a2b 100%);
   }
 
-  /* ---------- ЗВЁЗДЫ (еле видные, тревожные) ---------- */
+  /* ---------- ЗВЁЗДЫ ---------- */
   .star {
     position: absolute; width: 2px; height: 2px;
     background: #aab8d0; border-radius: 50%;
@@ -30,7 +30,7 @@
     50% { opacity: 0.5; }
   }
 
-  /* ---------- ЁЛКИ (силуэты) ---------- */
+  /* ---------- ЁЛКИ (общий стиль) ---------- */
   .tree {
     position: absolute; bottom: 0;
     width: 0; height: 0;
@@ -47,12 +47,36 @@
     transform: translateX(-50%);
   }
 
+  /* Дальний слой — маленькие, тусклые */
+  #trees-far { position: absolute; inset: 0; z-index: 1; }
+  #trees-far .tree { border-bottom-color: #04070d; opacity: 0.7; }
+
+  /* Средний слой — между ними ходит Слендермен */
+  #trees-mid { position: absolute; inset: 0; z-index: 3; }
+  #trees-mid .tree { border-bottom-color: #060a12; opacity: 0.95; }
+
+  /* Передний слой — крупные стволы/ветки по краям */
+  #trees-near { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .trunk {
+    position: absolute; bottom: -5%;
+    width: 18px; background: #02040a;
+    border-radius: 6px;
+    box-shadow: 0 0 12px #000;
+  }
+  .branch {
+    position: absolute;
+    background: #02040a;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #000;
+  }
+
   /* ---------- СНЕГ ---------- */
   .snow {
     position: absolute; top: -10px;
     background: #d8e2f0; border-radius: 50%;
     opacity: 0.7;
     animation: fall linear infinite;
+    z-index: 5;
   }
   @keyframes fall {
     0% { transform: translateY(-10px) translateX(0); }
@@ -66,7 +90,7 @@
     background: radial-gradient(ellipse at 50% 100%, #1a2333 0%, #0c1220 70%);
     border-top-left-radius: 50% 20%;
     border-top-right-radius: 50% 20%;
-    z-index: 3;
+    z-index: 4;
   }
 
   /* ---------- ПОДАРОК ---------- */
@@ -76,7 +100,7 @@
     width: 22vw; max-width: 120px; min-width: 70px;
     height: 18vw; max-height: 100px; min-height: 60px;
     transform: translateX(-50%);
-    z-index: 4;
+    z-index: 5;
   }
   .gift .box {
     position: absolute; bottom: 0; left: 0; right: 0;
@@ -122,48 +146,46 @@
   /* ---------- СЛЕНДЕРМЕН ---------- */
   .slender {
     position: absolute;
-    bottom: 22%;
+    bottom: 24%;
     left: 50%;
-    width: 26px; height: 120px;
-    z-index: 2;
+    width: 34px; height: 150px;
+    z-index: 2; /* между дальним (1) и средним (3) слоями деревьев */
     transform: translateX(-50%);
-    transition: left 3s ease-in-out, transform 1.5s ease-in-out, bottom 1.5s ease-in-out;
+    transition: left 0.1s linear, bottom 1.5s ease-in-out, transform 1.5s ease-in-out;
   }
   .slender .body {
     position: absolute; bottom: 0; left: 50%;
-    width: 12px; height: 92%;
+    width: 16px; height: 92%;
     background: #010205;
     transform: translateX(-50%);
-    border-radius: 6px 6px 2px 2px;
-    box-shadow: 0 0 6px #000;
+    border-radius: 8px 8px 2px 2px;
+    box-shadow: 0 0 8px #000;
   }
   .slender .arm {
-    position: absolute; top: 22%;
-    width: 3px; height: 70%;
+    position: absolute; top: 20%;
+    width: 4px; height: 72%;
     background: #010205;
     border-radius: 2px;
   }
-  .slender .arm.left { left: -2px; transform: rotate(6deg); }
-  .slender .arm.right { right: -2px; transform: rotate(-6deg); }
+  .slender .arm.left { left: -3px; transform: rotate(8deg); }
+  .slender .arm.right { right: -3px; transform: rotate(-8deg); }
   .slender .head {
     position: absolute; top: 0; left: 50%;
-    width: 22px; height: 28px;
+    width: 28px; height: 34px;
     background: #e8ecf2;
     border-radius: 50% 50% 45% 45%;
     transform: translateX(-50%);
-    box-shadow: 0 0 8px rgba(230,235,245,0.25);
+    box-shadow: 0 0 10px rgba(230,235,245,0.3);
   }
 
-  /* покачивание при ходьбе */
   .slender.walking {
-    animation: sway 2.4s ease-in-out infinite;
+    animation: sway 0.9s ease-in-out infinite;
   }
   @keyframes sway {
-    0%, 100% { transform: translateX(-50%) rotate(-1.5deg); }
-    50% { transform: translateX(-50%) rotate(1.5deg); }
+    0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+    50% { transform: translateX(-50%) rotate(3deg); }
   }
 
-  /* приближение к камере (после 15 сек) */
   .slender.approach {
     bottom: 6% !important;
     left: 50% !important;
@@ -258,14 +280,21 @@
 <body>
 <div id="scene">
 
-  <!-- Звёзды -->
   <div id="stars"></div>
 
-  <!-- Ёлки -->
-  <div id="trees"></div>
+  <!-- Дальний слой деревьев -->
+  <div id="trees-far"></div>
 
-  <!-- Снег -->
-  <div id="snow"></div>
+  <!-- Слендермен (за средним слоем) -->
+  <div class="slender walking" id="slender">
+    <div class="body"></div>
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="head"></div>
+  </div>
+
+  <!-- Средний слой деревьев (перекрывает Слендермена) -->
+  <div id="trees-mid"></div>
 
   <!-- Сугроб -->
   <div class="snowdrift"></div>
@@ -279,12 +308,17 @@
     <div class="bow"></div>
   </div>
 
-  <!-- Слендермен -->
-  <div class="slender walking" id="slender">
-    <div class="body"></div>
-    <div class="arm left"></div>
-    <div class="arm right"></div>
-    <div class="head"></div>
+  <!-- Снег -->
+  <div id="snow"></div>
+
+  <!-- Передний слой: стволы и ветки по краям -->
+  <div id="trees-near">
+    <div class="trunk" style="left:-6px; height:100%;"></div>
+    <div class="trunk" style="right:-6px; height:100%;"></div>
+    <div class="branch" style="left:-20px; top:10%; width:90px; height:14px; transform:rotate(-25deg);"></div>
+    <div class="branch" style="right:-20px; top:18%; width:110px; height:16px; transform:rotate(22deg);"></div>
+    <div class="branch" style="left:-30px; bottom:20%; width:120px; height:18px; transform:rotate(15deg);"></div>
+    <div class="branch" style="right:-30px; bottom:12%; width:100px; height:14px; transform:rotate(-18deg);"></div>
   </div>
 
 </div>
@@ -315,27 +349,39 @@
     starsEl.appendChild(s);
   }
 
-  // ---------- Ёлки ----------
-  const treesEl = document.getElementById('trees');
-  const treeData = [
-    { left: 5,  h: 45, w: 22 },
-    { left: 14, h: 60, w: 28 },
-    { left: 25, h: 38, w: 18 },
-    { left: 38, h: 52, w: 24 },
-    { left: 52, h: 42, w: 20 },
-    { left: 63, h: 58, w: 26 },
-    { left: 76, h: 36, w: 17 },
-    { left: 85, h: 50, w: 23 },
-    { left: 94, h: 44, w: 20 }
+  // ---------- Дальний слой деревьев (густой) ----------
+  const farEl = document.getElementById('trees-far');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'tree';
+    const w = 12 + Math.random() * 14;
+    const h = 25 + Math.random() * 35;
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.borderLeftWidth = (w/2) + 'px';
+    el.style.borderRightWidth = (w/2) + 'px';
+    el.style.borderBottomWidth = h + 'px';
+    farEl.appendChild(el);
+  }
+
+  // ---------- Средний слой деревьев (крупнее, перекрывают Слендермена) ----------
+  const midEl = document.getElementById('trees-mid');
+  const midTrees = [
+    { left: 10, w: 26, h: 60 },
+    { left: 22, w: 30, h: 72 },
+    { left: 35, w: 24, h: 55 },
+    { left: 47, w: 28, h: 68 },
+    { left: 60, w: 26, h: 62 },
+    { left: 72, w: 32, h: 75 },
+    { left: 85, w: 28, h: 58 }
   ];
-  treeData.forEach(t => {
+  midTrees.forEach(t => {
     const el = document.createElement('div');
     el.className = 'tree';
     el.style.left = t.left + '%';
     el.style.borderLeftWidth = (t.w/2) + 'px';
     el.style.borderRightWidth = (t.w/2) + 'px';
     el.style.borderBottomWidth = t.h + 'px';
-    treesEl.appendChild(el);
+    midEl.appendChild(el);
   });
 
   // ---------- Снег ----------
@@ -353,7 +399,7 @@
     snowEl.appendChild(s);
   }
 
-  // ---------- Слендермен: ходит влево-вправо ----------
+  // ---------- Слендермен: быстро ходит влево-вправо ----------
   const slender = document.getElementById('slender');
   let pos = 50;
   let dir = 1;
@@ -361,19 +407,19 @@
 
   function moveSlender() {
     if (paused) return;
-    pos += dir * 0.6;
-    if (pos > 82) { pos = 82; dir = -1; }
-    if (pos < 18) { pos = 18; dir = 1; }
+    pos += dir * 1.8; // скорость: 1.8% за 100мс = 18% в секунду
+    if (pos > 85) { pos = 85; dir = -1; }
+    if (pos < 15) { pos = 15; dir = 1; }
     slender.style.left = pos + '%';
 
-    // случайные остановки
-    if (Math.random() < 0.012) {
+    // редкие короткие остановки
+    if (Math.random() < 0.004) {
       paused = true;
       slender.classList.remove('walking');
       setTimeout(() => {
         paused = false;
         slender.classList.add('walking');
-      }, 800 + Math.random() * 1200);
+      }, 400 + Math.random() * 300);
     }
   }
   const walkTimer = setInterval(moveSlender, 100);
@@ -388,7 +434,6 @@
   // ---------- Скример ----------
   setTimeout(() => {
     document.getElementById('scream').classList.add('active');
-    // вибрация если поддерживается
     if (navigator.vibrate) navigator.vibrate([80, 40, 80, 40, 200]);
   }, 17600);
 
