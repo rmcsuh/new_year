@@ -167,10 +167,10 @@
   .slender .head {
     position: absolute; top: 0; left: 50%;
     width: 28px; height: 34px;
-    background: #e8ecf2;
+    background: #4a4e56;
     border-radius: 50% 50% 45% 45%;
     transform: translateX(-50%);
-    box-shadow: 0 0 10px rgba(230,235,245,0.3);
+    box-shadow: 0 0 8px rgba(80,90,110,0.3);
     overflow: hidden;
   }
   .slender .head .eye {
@@ -916,9 +916,6 @@
     pointer-events: auto;
   }
 
-  /* ============================================================
-     СЦЕНА 3 — ЛАБИРИНТ 11×11
-     ============================================================ */
   #maze-scene {
     position: absolute; inset: 0;
     background: #1a0808;
@@ -1318,33 +1315,556 @@
     opacity: 1;
   }
 
-  #maze-scene .win-overlay {
+  /* ============================================================
+     ФИНАЛЬНАЯ СЦЕНА
+     ============================================================ */
+  #final-scene {
     position: absolute; inset: 0;
-    background: rgba(10,5,5,0.92);
-    z-index: 30;
+    z-index: 90;
     display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 20%, #2a1a4a 0%, #1a1030 40%, #0a0a1a 80%, #05060a 100%);
+  }
+  #final-scene.active { display: flex; }
+
+  #final-scene .f-star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: fTwinkle 3s infinite ease-in-out;
+  }
+  @keyframes fTwinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.4); }
+  }
+
+  #final-scene .f-tree {
+    position: absolute; bottom: 0;
+    width: 0; height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #0a1a2a;
+    filter: drop-shadow(0 0 4px rgba(120,180,255,0.3));
+  }
+  #final-scene .f-tree::after {
+    content: ""; position: absolute;
+    left: 50%; bottom: -100%;
+    width: 8px; height: 40%;
+    background: #060c18;
+    transform: translateX(-50%);
+  }
+
+  #final-scene .garland {
+    position: absolute;
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+  }
+  #final-scene .garland .bulb {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    animation: bulbGlow 1.5s ease-in-out infinite alternate;
+  }
+  #final-scene .garland .bulb:nth-child(3n)   { background: #ff4a4a; box-shadow: 0 0 8px #ff4a4a; animation-delay: 0s; }
+  #final-scene .garland .bulb:nth-child(3n+1) { background: #ffcc4a; box-shadow: 0 0 8px #ffcc4a; animation-delay: 0.3s; }
+  #final-scene .garland .bulb:nth-child(3n+2) { background: #4affa0; box-shadow: 0 0 8px #4affa0; animation-delay: 0.6s; }
+  @keyframes bulbGlow {
+    0% { opacity: 0.4; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
+
+  #final-scene .f-snow {
+    position: absolute; top: -10px;
+    background: #e8f0ff; border-radius: 50%;
+    opacity: 0.7;
+    animation: fFall linear infinite;
+    z-index: 3;
+  }
+  @keyframes fFall {
+    0% { transform: translateY(-10px) translateX(0); }
+    100% { transform: translateY(110vh) translateX(10px); }
+  }
+
+  #final-scene .f-snowdrift {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 24%;
+    background: radial-gradient(ellipse at 50% 100%, #2a3a5a 0%, #1a2540 70%);
+    border-top-left-radius: 50% 20%;
+    border-top-right-radius: 50% 20%;
+    z-index: 4;
+  }
+
+  #final-scene .firework {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    z-index: 5;
+    pointer-events: none;
+  }
+  #final-scene .firework .spark {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    transform-origin: center;
+    animation: sparkOut 1.8s ease-out infinite;
+  }
+  @keyframes sparkOut {
+    0% { transform: translate(-50%,-50%) translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(-50%,-50%) translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+  }
+
+  #final-scene .final-content {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    opacity: 0;
+    animation: finalFadeIn 1.5s ease-out 0.5s forwards;
+  }
+  @keyframes finalFadeIn {
+    to { opacity: 1; }
+  }
+
+  #final-scene .final-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
     color: #ffe8a0;
     text-align: center;
-    padding: 20px;
+    text-shadow:
+      0 0 20px rgba(255,220,120,0.8),
+      0 0 40px rgba(255,180,80,0.4);
+    margin-bottom: 36px;
+    line-height: 1.3;
+    max-width: 92vw;
+    padding: 0 10px;
   }
-  #maze-scene .win-overlay.active { display: flex; }
-  #maze-scene .win-overlay p {
-    font-size: 22px;
-    font-weight: 700;
+
+  #final-scene .final-figures {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 30px;
     margin-bottom: 20px;
-    text-shadow: 0 0 20px rgba(255,200,100,0.6);
+  }
+
+  #final-scene .you-final {
+    position: relative;
+    width: 130px;
+    height: 310px;
+    animation: bobFloat 3s ease-in-out infinite alternate;
+  }
+  #final-scene .you-final .head {
+    position: absolute; top: 0; left: 50%;
+    width: 104px; height: 138px;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 48% 48% / 38% 38% 62% 62%;
+    background: linear-gradient(180deg, #f0d0b0 0%, #e0c0a0 50%, #d0b090 100%);
+    box-shadow: inset 0 -8px 14px rgba(150,100,60,0.3);
+    overflow: hidden;
+    z-index: 3;
+  }
+  #final-scene .you-final .head::before {
+    content: ""; position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 52%;
+    background: linear-gradient(180deg, #e8d4a0 0%, #d8c088 60%, #c8b078 100%);
+    border-radius: 0 0 50% 50% / 0 0 30% 30%;
+    clip-path: polygon(
+      0 0, 100% 0, 100% 88%,
+      92% 100%, 84% 88%, 76% 100%, 68% 88%,
+      60% 100%, 52% 88%, 44% 100%, 36% 88%,
+      28% 100%, 20% 88%, 12% 100%, 4% 88%, 0 100%
+    );
+  }
+  #final-scene .you-final .head::after {
+    content: ""; position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 46%;
+    background: linear-gradient(180deg, #e8d4a0 0%, #d8c088 100%);
+    border-radius: 0 0 50% 50% / 0 0 25% 25%;
+    clip-path: polygon(
+      0 0, 100% 0, 100% 78%,
+      90% 95%, 80% 78%, 70% 95%, 60% 78%,
+      50% 95%, 40% 78%, 30% 95%, 20% 78%,
+      10% 95%, 0 78%
+    );
+  }
+  #final-scene .you-final .head .eye {
+    position: absolute; top: 50%;
+    width: 18px; height: 13px;
+    background: radial-gradient(circle at 50% 50%, #5aa0e8 0%, #2a6098 60%, #1a4070 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.4);
+    z-index: 2;
+  }
+  #final-scene .you-final .head .eye.left { left: 18%; }
+  #final-scene .you-final .head .eye.right { right: 18%; }
+  #final-scene .you-final .head .eye::after {
+    content: ""; position: absolute;
+    top: 50%; left: 50%;
+    width: 6px; height: 6px;
+    background: #0a0a12;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #final-scene .you-final .head .nose {
+    position: absolute; top: 62%; left: 50%;
+    width: 6px; height: 24px;
+    background: linear-gradient(180deg, #d8b088 0%, #c09870 100%);
+    border-radius: 3px;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  /* аккуратная улыбка — тонкая дуга */
+  #final-scene .you-final .head .smile {
+    position: absolute; bottom: 14%; left: 50%;
+    width: 26px; height: 10px;
+    border-bottom: 2.5px solid #a05040;
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  #final-scene .you-final .sweater {
+    position: absolute; top: 144px; left: 50%;
+    width: 170px; height: 166px;
+    transform: translateX(-50%);
+    clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+    background: #1a2a4a;
+    z-index: 2;
+    overflow: hidden;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+  }
+  #final-scene .you-final .sweater::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, #8a1a1a 0%, #8a1a1a 5%, transparent 5%),
+      linear-gradient(180deg, transparent 10%, #e8e8e8 10%, #e8e8e8 14%, transparent 14%),
+      repeating-linear-gradient(45deg,
+        transparent 0%, transparent 8%,
+        #e8e8e8 8%, #e8e8e8 10%,
+        transparent 10%, transparent 18%),
+      repeating-linear-gradient(-45deg,
+        transparent 0%, transparent 8%,
+        #e8e8e8 8%, #e8e8e8 10%,
+        transparent 10%, transparent 18%),
+      linear-gradient(180deg, transparent 40%, #8a1a1a 40%, #8a1a1a 46%, transparent 46%),
+      linear-gradient(180deg, transparent 88%, #8a1a1a 88%, #8a1a1a 94%, transparent 94%);
+    background-size: 100% 100%, 100% 100%, 18px 18px, 18px 18px, 100% 100%, 100% 100%;
+  }
+  #final-scene .you-final .sweater::after {
+    content: ""; position: absolute;
+    top: 0; left: 50%;
+    width: 44%; height: 26px;
+    background: linear-gradient(180deg, #8a1a1a 0%, #6a1010 100%);
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-50%);
+    box-shadow: inset 0 -4px 8px rgba(0,0,0,0.4);
+  }
+
+  /* ---------- НАСТЯ ---------- */
+  #final-scene .nastya-final {
+    position: relative;
+    width: 118px;
+    height: 272px;
+    animation: bobFloat 3s ease-in-out infinite alternate 0.5s;
+  }
+  @keyframes bobFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-4px); }
+  }
+
+  /* голова — овал, без чёлки, с пробором */
+  #final-scene .nastya-final .head {
+    position: absolute; top: 0; left: 50%;
+    width: 92px; height: 118px;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 48% 48% / 42% 42% 58% 58%;
+    background: linear-gradient(180deg, #f0d0b8 0%, #e0c0a0 50%, #d0b090 100%);
+    box-shadow: inset 0 -8px 14px rgba(150,100,60,0.3);
+    z-index: 3;
+    overflow: hidden; /* волосы не вылезают */
+  }
+  /* волосы — только внутри головы: верх с пробором (без чёлки) */
+  #final-scene .nastya-final .head .hair {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 38%;
+    background: linear-gradient(180deg, #2a1018 0%, #1a0a10 100%);
+    border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+    z-index: 1;
+  }
+  /* пробор по центру */
+  #final-scene .nastya-final .head .hair::after {
+    content: ""; position: absolute;
+    top: 4px; left: 50%;
+    width: 2px; height: 60%;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-50%);
+    border-radius: 1px;
+  }
+  /* боковые пряди внутри головы */
+  #final-scene .nastya-final .head .hair-side-l,
+  #final-scene .nastya-final .head .hair-side-r {
+    position: absolute;
+    top: 22%;
+    width: 14px; height: 60%;
+    background: linear-gradient(180deg, #2a1018 0%, #1a0a10 100%);
+    z-index: 1;
+  }
+  #final-scene .nastya-final .head .hair-side-l { left: 0; border-radius: 40% 0 40% 40%; }
+  #final-scene .nastya-final .head .hair-side-r { right: 0; border-radius: 0 40% 40% 40%; }
+
+  /* глаза */
+  #final-scene .nastya-final .head .eye {
+    position: absolute; top: 48%;
+    width: 14px; height: 11px;
+    background: radial-gradient(circle at 50% 50%, #3a2010 0%, #1a0a05 70%, #0a0505 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.6);
+    z-index: 5;
+  }
+  #final-scene .nastya-final .head .eye.left { left: 18%; }
+  #final-scene .nastya-final .head .eye.right { right: 18%; }
+  #final-scene .nastya-final .head .eye::after {
+    content: ""; position: absolute;
+    top: 20%; left: 25%;
+    width: 3px; height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+  }
+  /* нос */
+  #final-scene .nastya-final .head .nose {
+    position: absolute; top: 62%; left: 50%;
+    width: 4px; height: 10px;
+    background: linear-gradient(180deg, #d8b088 0%, #c09870 100%);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+  /* аккуратный милый ротик — улыбка (тонкая дуга) */
+  #final-scene .nastya-final .head .smile {
+    position: absolute; bottom: 16%; left: 50%;
+    width: 20px; height: 8px;
+    border-bottom: 2.5px solid #c06050;
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+  }
+
+  /* нежно-бирюзовое платье */
+  #final-scene .nastya-final .dress {
+    position: absolute; top: 122px; left: 50%;
+    width: 130px; height: 150px;
+    transform: translateX(-50%);
+    clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+    background: linear-gradient(180deg, #a8e0e0 0%, #7ec8c8 40%, #5aa8a8 100%);
+    z-index: 2;
+    overflow: hidden;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
+  }
+  #final-scene .nastya-final .dress::before {
+    content: ""; position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 18px;
+    background:
+      radial-gradient(circle at 10% 100%, #fff 4px, transparent 5px),
+      radial-gradient(circle at 30% 100%, #fff 4px, transparent 5px),
+      radial-gradient(circle at 50% 100%, #fff 4px, transparent 5px),
+      radial-gradient(circle at 70% 100%, #fff 4px, transparent 5px),
+      radial-gradient(circle at 90% 100%, #fff 4px, transparent 5px),
+      linear-gradient(180deg, #d8f0f0 0%, #a8e0e0 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    z-index: 3;
+  }
+  #final-scene .nastya-final .dress::after {
+    content: ""; position: absolute;
+    top: 38%; left: 0; right: 0;
+    height: 14px;
+    background: linear-gradient(180deg, #4a9090 0%, #2a6a6a 100%);
+    box-shadow: 0 0 6px rgba(0,0,0,0.3);
+    z-index: 3;
+  }
+  #final-scene .nastya-final .bow {
+    position: absolute;
+    top: 38%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px; height: 20px;
+    z-index: 4;
+  }
+  #final-scene .nastya-final .bow::before,
+  #final-scene .nastya-final .bow::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 14px; height: 20px;
+    background: linear-gradient(180deg, #4a9090 0%, #2a6a6a 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.3);
+  }
+  #final-scene .nastya-final .bow::before { left: 0; transform: rotate(-20deg); }
+  #final-scene .nastya-final .bow::after { right: 0; transform: rotate(20deg); }
+  #final-scene .nastya-final .skirt {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60%;
+    background:
+      linear-gradient(90deg,
+        transparent 0%, rgba(255,255,255,0.15) 10%, transparent 20%,
+        rgba(0,0,0,0.1) 30%, transparent 40%,
+        rgba(255,255,255,0.15) 50%, transparent 60%,
+        rgba(0,0,0,0.1) 70%, transparent 80%,
+        rgba(255,255,255,0.15) 90%, transparent 100%);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* козлик */
+  #final-scene .goat-final {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    width: 64px;
+    height: 76px;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    animation: goatFloatFinal 2s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes goatFloatFinal {
+    0% { transform: translate(-50%, -50%) translateY(0) scale(1); }
+    100% { transform: translate(-50%, -50%) translateY(-8px) scale(1.04); }
+  }
+  #final-scene .goat-final .goat-body {
+    position: absolute;
+    bottom: 0; left: 50%;
+    width: 44px; height: 36px;
+    background: radial-gradient(ellipse at 50% 40%, #ff6a3a 0%, #e02a0a 60%, #a00a05 100%);
+    border-radius: 50% 50% 45% 45%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 22px rgba(255,90,40,0.9), 0 0 44px rgba(255,70,30,0.6);
+    animation: goatGlowFinal 1s ease-in-out infinite alternate;
+  }
+  @keyframes goatGlowFinal {
+    0% { box-shadow: 0 0 22px rgba(255,90,40,0.9), 0 0 44px rgba(255,70,30,0.6); }
+    100% { box-shadow: 0 0 32px rgba(255,130,60,1), 0 0 64px rgba(255,90,30,0.8); }
+  }
+  #final-scene .goat-final .leg {
+    position: absolute;
+    bottom: -7px;
+    width: 7px; height: 16px;
+    background: #c81a0a;
+    border-radius: 3px;
+    box-shadow: 0 0 6px rgba(255,80,40,0.7);
+  }
+  #final-scene .goat-final .leg.l1 { left: 13px; }
+  #final-scene .goat-final .leg.l2 { left: 21px; }
+  #final-scene .goat-final .leg.l3 { right: 21px; }
+  #final-scene .goat-final .leg.l4 { right: 13px; }
+  #final-scene .goat-final .goat-head {
+    position: absolute;
+    top: 0; left: 50%;
+    width: 40px; height: 36px;
+    background: radial-gradient(ellipse at 50% 40%, #ff7a4a 0%, #e83a1a 60%, #b81a0a 100%);
+    border-radius: 50% 50% 48% 48%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 16px rgba(255,90,40,0.8);
+    z-index: 2;
+  }
+  #final-scene .goat-final .ear {
+    position: absolute;
+    top: 11px;
+    width: 14px; height: 9px;
+    background: #e83a1a;
+    border-radius: 50%;
+    z-index: 1;
+  }
+  #final-scene .goat-final .ear.left { left: -5px; transform: rotate(-20deg); }
+  #final-scene .goat-final .ear.right { right: -5px; transform: rotate(20deg); }
+  #final-scene .goat-final .horn {
+    position: absolute;
+    top: -10px;
+    width: 10px; height: 20px;
+    background: linear-gradient(180deg, #ffcc80 0%, #d88a30 100%);
+    border-radius: 50% 50% 30% 30%;
+    box-shadow: 0 0 8px rgba(255,160,80,0.7);
+    z-index: 1;
+  }
+  #final-scene .goat-final .horn.left { left: 6px; transform: rotate(-20deg); }
+  #final-scene .goat-final .horn.right { right: 6px; transform: rotate(20deg); }
+  #final-scene .goat-final .goat-eye {
+    position: absolute;
+    top: 40%;
+    width: 8px; height: 8px;
+    background: #2a0a05;
+    border-radius: 50%;
+    box-shadow: inset 0 0 2px #000, 0 0 6px rgba(255,220,150,0.7);
+    z-index: 3;
+  }
+  #final-scene .goat-final .goat-eye.left { left: 22%; }
+  #final-scene .goat-final .goat-eye.right { right: 22%; }
+  #final-scene .goat-final .goat-eye::after {
+    content: ""; position: absolute;
+    top: 20%; left: 20%;
+    width: 3px; height: 3px;
+    background: #ffe8c0;
+    border-radius: 50%;
+  }
+  #final-scene .goat-final .goat-nose {
+    position: absolute;
+    bottom: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px; height: 7px;
+    background: #8a1a0a;
+    border-radius: 50%;
+    z-index: 3;
+  }
+  #final-scene .goat-final .goatee {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9px; height: 14px;
+    background: #ff8a5a;
+    border-radius: 0 0 50% 50%;
+    box-shadow: 0 0 6px rgba(255,100,50,0.7);
+    z-index: 1;
+  }
+  #final-scene .goat-final .goat-aura {
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,110,50,0.35) 0%, transparent 70%);
+    animation: auraPulseFinal 1.4s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes auraPulseFinal {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.2); opacity: 1; }
   }
 </style>
 </head>
 <body>
 <div id="scene">
-
   <div id="stars"></div>
   <div id="trees-far"></div>
-
   <div class="slender" id="slender">
     <div class="body"></div>
     <div class="arm left"></div>
@@ -1354,10 +1874,8 @@
       <div class="eye right"></div>
     </div>
   </div>
-
   <div id="trees-mid"></div>
   <div class="snowdrift"></div>
-
   <div class="gift">
     <div class="lid"></div>
     <div class="box"></div>
@@ -1365,9 +1883,7 @@
     <div class="ribbon-h"></div>
     <div class="bow"></div>
   </div>
-
   <div id="snow"></div>
-
   <div id="trees-near">
     <div class="trunk" style="left:-6px; height:100%;"></div>
     <div class="trunk" style="right:-6px; height:100%;"></div>
@@ -1376,7 +1892,6 @@
     <div class="branch" style="left:-30px; bottom:20%; width:120px; height:18px; transform:rotate(15deg);"></div>
     <div class="branch" style="right:-30px; bottom:12%; width:100px; height:14px; transform:rotate(-18deg);"></div>
   </div>
-
 </div>
 
 <div id="scream">
@@ -1396,13 +1911,10 @@
   <div class="bg-layer" id="bg-layer">
     <div class="snowdrift2"></div>
   </div>
-
   <div class="vignette" id="vignette"></div>
   <div class="glow"></div>
-
   <div class="figure-wrap" id="figure-wrap">
     <div class="label" id="label-santa">На самом деле это Дед Мороз!</div>
-
     <div class="figure">
       <div class="santa" id="santa">
         <div class="neck"></div>
@@ -1421,7 +1933,6 @@
         </div>
         <div class="beard"></div>
       </div>
-
       <div class="me" id="me">
         <div class="neck"></div>
         <div class="head">
@@ -1436,7 +1947,6 @@
       </div>
     </div>
   </div>
-
   <div class="gift2" id="gift2">
     <div class="lid2"></div>
     <div class="box2"></div>
@@ -1444,7 +1954,6 @@
     <div class="ribbon-h2"></div>
     <div class="bow2"></div>
   </div>
-
   <button class="btn" id="btn-shave">Побрить</button>
   <button class="btn-open" id="btn-open">Открыть</button>
 </div>
@@ -1453,9 +1962,7 @@
 
 <div id="maze-scene">
   <div class="box-wall"></div>
-
   <div class="maze-title">Нас засосало в коробку!</div>
-
   <div class="maze-wrap" id="maze-wrap">
     <div class="floor" id="floor">
       <div class="grid-lines"></div>
@@ -1463,25 +1970,75 @@
       <div class="exit-mark"></div>
     </div>
   </div>
-
   <div class="maze-label">Чтобы выбраться из коробки —<br>догоните козлика</div>
+</div>
 
-  <div class="win-overlay" id="win-overlay">
-    <p>Вы дошли до козлика!</p>
-    <p style="font-size:16px;font-weight:400;opacity:0.8;">(финал добавим следующим шагом)</p>
+<!-- ФИНАЛЬНАЯ СЦЕНА -->
+<div id="final-scene">
+  <div id="f-stars"></div>
+  <div id="f-trees"></div>
+  <div id="f-garlands"></div>
+  <div id="f-snow"></div>
+  <div class="f-snowdrift"></div>
+  <div id="f-fireworks"></div>
+
+  <div class="final-content">
+    <div class="final-title">С Новым 2027 Годом, Настя.<br>Я тебя люблю.<br>Этот год будет нашим!</div>
+
+    <div class="final-figures">
+      <div class="you-final">
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="nose"></div>
+          <div class="smile"></div>
+        </div>
+        <div class="sweater"></div>
+      </div>
+
+      <div class="nastya-final">
+        <div class="head">
+          <div class="hair"></div>
+          <div class="hair-side-l"></div>
+          <div class="hair-side-r"></div>
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="nose"></div>
+          <div class="smile"></div>
+        </div>
+        <div class="dress">
+          <div class="skirt"></div>
+        </div>
+        <div class="bow"></div>
+      </div>
+
+      <div class="goat-final">
+        <div class="goat-aura"></div>
+        <div class="leg l1"></div>
+        <div class="leg l2"></div>
+        <div class="leg l3"></div>
+        <div class="leg l4"></div>
+        <div class="goat-body"></div>
+        <div class="goat-head">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="horn left"></div>
+          <div class="horn right"></div>
+          <div class="goat-eye left"></div>
+          <div class="goat-eye right"></div>
+          <div class="goat-nose"></div>
+          <div class="goatee"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
 (function() {
-  // ============================================================
-  //  ВСПОМОГАТЕЛЬНОЕ
-  // ============================================================
   function $(id) { return document.getElementById(id); }
 
-  // ============================================================
-  //  ФОН СЦЕНЫ 1
-  // ============================================================
+  // ---------- ФОН СЦЕНЫ 1 ----------
   const starsEl = $('stars');
   for (let i = 0; i < 40; i++) {
     const s = document.createElement('div');
@@ -1492,7 +2049,6 @@
     s.style.animationDuration = (3 + Math.random() * 3) + 's';
     starsEl.appendChild(s);
   }
-
   const farEl = $('trees-far');
   for (let i = 0; i < 22; i++) {
     const el = document.createElement('div');
@@ -1505,17 +2061,12 @@
     el.style.borderBottomWidth = h + 'px';
     farEl.appendChild(el);
   }
-
   const midEl = $('trees-mid');
   const midTrees = [
-    { left: 8,  w: 30, h: 65 },
-    { left: 20, w: 34, h: 78 },
-    { left: 33, w: 28, h: 58 },
-    { left: 45, w: 32, h: 72 },
-    { left: 58, w: 30, h: 66 },
-    { left: 70, w: 36, h: 80 },
-    { left: 83, w: 30, h: 62 },
-    { left: 94, w: 26, h: 55 }
+    { left: 8,  w: 30, h: 65 }, { left: 20, w: 34, h: 78 },
+    { left: 33, w: 28, h: 58 }, { left: 45, w: 32, h: 72 },
+    { left: 58, w: 30, h: 66 }, { left: 70, w: 36, h: 80 },
+    { left: 83, w: 30, h: 62 }, { left: 94, w: 26, h: 55 }
   ];
   midTrees.forEach(t => {
     const el = document.createElement('div');
@@ -1526,7 +2077,6 @@
     el.style.borderBottomWidth = t.h + 'px';
     midEl.appendChild(el);
   });
-
   const snowEl = $('snow');
   for (let i = 0; i < 50; i++) {
     const s = document.createElement('div');
@@ -1541,9 +2091,7 @@
     snowEl.appendChild(s);
   }
 
-  // ============================================================
-  //  ФОН СЦЕНЫ 2
-  // ============================================================
+  // ---------- ФОН СЦЕНЫ 2 ----------
   const bgLayer = $('bg-layer');
   for (let i = 0; i < 20; i++) {
     const el = document.createElement('div');
@@ -1557,12 +2105,9 @@
     bgLayer.appendChild(el);
   }
   const midBg = [
-    { left: 6,  w: 36, h: 80 },
-    { left: 18, w: 40, h: 95 },
-    { left: 32, w: 34, h: 70 },
-    { left: 50, w: 38, h: 88 },
-    { left: 68, w: 34, h: 72 },
-    { left: 82, w: 42, h: 96 },
+    { left: 6,  w: 36, h: 80 }, { left: 18, w: 40, h: 95 },
+    { left: 32, w: 34, h: 70 }, { left: 50, w: 38, h: 88 },
+    { left: 68, w: 34, h: 72 }, { left: 82, w: 42, h: 96 },
     { left: 95, w: 32, h: 68 }
   ];
   midBg.forEach(t => {
@@ -1587,22 +2132,17 @@
     bgLayer.appendChild(s);
   }
 
-  // ============================================================
-  //  СЛЕНДЕРМЕН
-  // ============================================================
+  // ---------- СЛЕНДЕРМЕН ----------
   const slender = $('slender');
   const eyeLeft = slender.querySelector('.eye.left');
   const eyeRight = slender.querySelector('.eye.right');
-
-  function setPos(percent) { slender.style.left = percent + '%'; }
+  function setPos(p) { slender.style.left = p + '%'; }
   function hide() { slender.classList.add('hidden'); }
   function show() { slender.classList.remove('hidden'); }
   function walk() { slender.classList.add('walking'); }
   function stopWalk() { slender.classList.remove('walking'); }
 
-  setPos(50);
-  walk();
-
+  setPos(50); walk();
   setTimeout(() => { setPos(20); }, 3000);
   setTimeout(() => { stopWalk(); }, 7000);
   setTimeout(() => { hide(); }, 8000);
@@ -1613,7 +2153,6 @@
   setTimeout(() => { setPos(20); show(); walk(); }, 16000);
   setTimeout(() => { setPos(15); }, 17000);
   setTimeout(() => { stopWalk(); }, 19000);
-
   setTimeout(() => {
     slender.classList.remove('walking');
     slender.style.animation = 'none';
@@ -1633,11 +2172,8 @@
       osc1.frequency.exponentialRampToValueAtTime(35, ctx.currentTime + 1.5);
       gain1.gain.setValueAtTime(0.45, ctx.currentTime);
       gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
-      osc1.connect(gain1);
-      gain1.connect(ctx.destination);
-      osc1.start();
-      osc1.stop(ctx.currentTime + 1.5);
-
+      osc1.connect(gain1); gain1.connect(ctx.destination);
+      osc1.start(); osc1.stop(ctx.currentTime + 1.5);
       const osc2 = ctx.createOscillator();
       const gain2 = ctx.createGain();
       osc2.type = 'square';
@@ -1645,21 +2181,14 @@
       osc2.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + 1.0);
       gain2.gain.setValueAtTime(0.15, ctx.currentTime);
       gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.0);
-      osc2.connect(gain2);
-      gain2.connect(ctx.destination);
-      osc2.start();
-      osc2.stop(ctx.currentTime + 1.0);
+      osc2.connect(gain2); gain2.connect(ctx.destination);
+      osc2.start(); osc2.stop(ctx.currentTime + 1.0);
     } catch(e) {}
     if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 400, 100, 300]);
-
-    setTimeout(() => {
-      $('btn-mask-overlay').classList.add('visible');
-    }, 1000);
+    setTimeout(() => { $('btn-mask-overlay').classList.add('visible'); }, 1000);
   }, 23000);
 
-  // ============================================================
-  //  СЦЕНА 2
-  // ============================================================
+  // ---------- СЦЕНА 2 ----------
   const screamEl = $('scream');
   const scene2 = $('scene2');
   const santa = $('santa');
@@ -1673,12 +2202,12 @@
   const btnOpen = $('btn-open');
   const fadeout = $('fadeout');
   const mazeScene = $('maze-scene');
+  const finalScene = $('final-scene');
 
   btnMaskOverlay.addEventListener('click', () => {
     btnMaskOverlay.classList.remove('visible');
     screamEl.classList.remove('active');
     scene2.classList.add('active');
-
     setTimeout(() => {
       santa.classList.add('visible');
       setTimeout(() => labelSanta.classList.add('visible'), 400);
@@ -1689,20 +2218,16 @@
   btnShave.addEventListener('click', () => {
     btnShave.classList.add('hidden');
     labelSanta.classList.remove('visible');
-
     const beard = santa.querySelector('.beard');
     beard.style.transform = 'translateX(-50%) translateY(50px) rotate(20deg)';
     beard.style.opacity = '0';
-
     setTimeout(() => {
       santa.classList.remove('visible');
       me.classList.add('visible');
-
       setTimeout(() => {
         gift2.classList.add('highlight');
         vignette.classList.add('active');
       }, 500);
-
       setTimeout(() => {
         const labelMe = document.createElement('div');
         labelMe.className = 'label';
@@ -1710,80 +2235,57 @@
         figureWrap.insertBefore(labelMe, figureWrap.firstChild);
         labelSanta.remove();
         requestAnimationFrame(() => labelMe.classList.add('visible'));
-
         setTimeout(() => {
           gift2.classList.remove('highlight');
           gift2.classList.add('lifted');
           figureWrap.classList.add('dimmed');
-
-          setTimeout(() => {
-            btnOpen.classList.add('visible');
-          }, 1200);
+          setTimeout(() => { btnOpen.classList.add('visible'); }, 1200);
         }, 1500);
       }, 400);
     }, 600);
   });
 
-  // ============================================================
-  //  ЛАБИРИНТ 11×11 — генерируется ЛЕНИВО, при первом показе
-  // ============================================================
+  // ---------- ЛАБИРИНТ ----------
   const N = 11;
   const START = { row: N - 1, col: Math.floor(N / 2) };
   const EXIT  = { row: 0, col: Math.floor(N / 2) };
-
-  let walls = null;
-  let pos = null;
-  let won = false;
-  let coupleEl = null;
-  let mazeBuilt = false;
+  let walls = null, pos = null, won = false, coupleEl = null, mazeBuilt = false;
 
   function generateMaze() {
     const w = [];
     for (let r = 0; r < N; r++) {
       w[r] = [];
-      for (let c = 0; c < N; c++) {
-        w[r][c] = { top: true, right: true, bottom: true, left: true };
-      }
+      for (let c = 0; c < N; c++) w[r][c] = { top: true, right: true, bottom: true, left: true };
     }
-
     const visited = [];
     for (let r = 0; r < N; r++) {
       visited[r] = [];
       for (let c = 0; c < N; c++) visited[r][c] = false;
     }
-
     const stack = [{ row: EXIT.row, col: EXIT.col, dir: null }];
     visited[EXIT.row][EXIT.col] = true;
-
     const dirs = [
       { dr: -1, dc: 0, wall: 'top', opposite: 'bottom' },
       { dr: 1,  dc: 0, wall: 'bottom', opposite: 'top' },
       { dr: 0,  dc: -1, wall: 'left', opposite: 'right' },
       { dr: 0,  dc: 1, wall: 'right', opposite: 'left' }
     ];
-
     while (stack.length > 0) {
       const cur = stack[stack.length - 1];
       const neighbors = [];
       for (const d of dirs) {
-        const nr = cur.row + d.dr;
-        const nc = cur.col + d.dc;
+        const nr = cur.row + d.dr, nc = cur.col + d.dc;
         if (nr >= 0 && nr < N && nc >= 0 && nc < N && !visited[nr][nc]) {
           neighbors.push({ r: nr, c: nc, dir: d });
         }
       }
-
       if (neighbors.length === 0) {
         stack.pop();
       } else {
         let pick;
         if (cur.dir) {
-          const straight = neighbors.filter(n =>
-            n.dir.dr === cur.dir.dr && n.dir.dc === cur.dir.dc
-          );
-          const turns = neighbors.filter(n =>
-            !(n.dir.dr === cur.dir.dr && n.dir.dc === cur.dir.dc)
-          );
+          const straight = neighbors.filter(n => n.dir.dr === cur.dir.dr && n.dir.dc === cur.dir.dc);
+          const turns = neighbors.filter(n => !(n.dir.dr === cur.dir.dr && n.dir.dc === cur.dir.dc));
           if (turns.length > 0 && (Math.random() < 0.8 || straight.length === 0)) {
             pick = turns[Math.floor(Math.random() * turns.length)];
           } else {
@@ -1792,14 +2294,12 @@
         } else {
           pick = neighbors[Math.floor(Math.random() * neighbors.length)];
         }
-
         w[cur.row][cur.col][pick.dir.wall] = false;
         w[pick.r][pick.c][pick.dir.opposite] = false;
         visited[pick.r][pick.c] = true;
         stack.push({ row: pick.r, col: pick.c, dir: pick.dir });
       }
     }
-
     return w;
   }
 
@@ -1814,9 +2314,7 @@
     let head = 0;
     while (head < queue.length) {
       const cur = queue[head++];
-      if (cur.row === EXIT.row && cur.col === EXIT.col) {
-        return dist[cur.row][cur.col];
-      }
+      if (cur.row === EXIT.row && cur.col === EXIT.col) return dist[cur.row][cur.col];
       const cell = wallsArr[cur.row][cur.col];
       const moves = [];
       if (!cell.top && cur.row > 0) moves.push({ r: cur.row - 1, c: cur.col });
@@ -1836,36 +2334,21 @@
   function buildMaze() {
     if (mazeBuilt) return;
     mazeBuilt = true;
-
-    // генерируем с проверкой длины пути
-    let bestWalls = null;
-    let bestLen = 0;
+    let bestWalls = null, bestLen = 0;
     for (let attempt = 0; attempt < 15; attempt++) {
       try {
         const w = generateMaze();
         const len = pathLength(w);
-        if (len > bestLen) {
-          bestLen = len;
-          bestWalls = w;
-        }
+        if (len > bestLen) { bestLen = len; bestWalls = w; }
         if (len >= 72) break;
-      } catch (err) {
-        console.error('maze gen error:', err);
-      }
+      } catch (err) { console.error('maze gen error:', err); }
     }
-    if (!bestWalls) {
-      // аварийный запас — простой лабиринт (все стены, кроме прямого пути)
-      bestWalls = generateMaze();
-    }
+    if (!bestWalls) bestWalls = generateMaze();
     walls = bestWalls;
-
-    // открыть вход/выход
     walls[START.row][START.col].bottom = false;
     walls[EXIT.row][EXIT.col].top = false;
-
     const floor = $('floor');
     const cellSize = 100 / N;
-
     for (let r = 0; r < N; r++) {
       for (let c = 0; c < N; c++) {
         if (walls[r][c].top) {
@@ -1902,33 +2385,23 @@
         }
       }
     }
-
-    // козлик
     const goat = document.createElement('div');
     goat.className = 'goat';
     goat.style.left = ((EXIT.col + 0.5) * cellSize) + '%';
     goat.style.top = ((EXIT.row + 0.5) * cellSize) + '%';
     goat.innerHTML = `
       <div class="goat-aura"></div>
-      <div class="leg l1"></div>
-      <div class="leg l2"></div>
-      <div class="leg l3"></div>
-      <div class="leg l4"></div>
+      <div class="leg l1"></div><div class="leg l2"></div>
+      <div class="leg l3"></div><div class="leg l4"></div>
       <div class="goat-body"></div>
       <div class="goat-head">
-        <div class="ear left"></div>
-        <div class="ear right"></div>
-        <div class="horn left"></div>
-        <div class="horn right"></div>
-        <div class="goat-eye left"></div>
-        <div class="goat-eye right"></div>
-        <div class="goat-nose"></div>
-        <div class="goatee"></div>
+        <div class="ear left"></div><div class="ear right"></div>
+        <div class="horn left"></div><div class="horn right"></div>
+        <div class="goat-eye left"></div><div class="goat-eye right"></div>
+        <div class="goat-nose"></div><div class="goatee"></div>
       </div>
     `;
     floor.appendChild(goat);
-
-    // пара
     coupleEl = document.createElement('div');
     coupleEl.className = 'couple';
     coupleEl.innerHTML = `
@@ -1937,7 +2410,6 @@
       <div class="nastya"><div class="arm-l"></div></div>
     `;
     floor.appendChild(coupleEl);
-
     pos = { row: START.row, col: START.col };
     updateCouplePosition();
   }
@@ -1945,60 +2417,51 @@
   function updateCouplePosition() {
     if (!coupleEl || !pos) return;
     const cellSize = 100 / N;
-    const left = (pos.col + 0.5) * cellSize;
-    const top = (pos.row + 0.5) * cellSize;
-    coupleEl.style.left = left + '%';
-    coupleEl.style.top = top + '%';
+    coupleEl.style.left = ((pos.col + 0.5) * cellSize) + '%';
+    coupleEl.style.top = ((pos.row + 0.5) * cellSize) + '%';
   }
 
   function tryMove(dr, dc) {
     if (won || !walls || !pos) return;
-    const nr = pos.row + dr;
-    const nc = pos.col + dc;
+    const nr = pos.row + dr, nc = pos.col + dc;
     if (nr < 0 || nr >= N || nc < 0 || nc >= N) return;
-
     if (dr === -1 && walls[pos.row][pos.col].top) return;
     if (dr === 1  && walls[pos.row][pos.col].bottom) return;
     if (dc === -1 && walls[pos.row][pos.col].left) return;
     if (dc === 1  && walls[pos.row][pos.col].right) return;
-
-    pos.row = nr;
-    pos.col = nc;
+    pos.row = nr; pos.col = nc;
     updateCouplePosition();
     if (navigator.vibrate) navigator.vibrate(15);
-
     if (pos.row === EXIT.row && pos.col === EXIT.col) {
       won = true;
-      setTimeout(() => $('win-overlay').classList.add('active'), 300);
+      setTimeout(() => {
+        fadeout.classList.add('active');
+        setTimeout(() => {
+          mazeScene.classList.remove('active');
+          finalScene.classList.add('active');
+          buildFinalScene();
+          setTimeout(() => fadeout.classList.remove('active'), 300);
+        }, 1200);
+      }, 300);
     }
   }
 
-  // свайпы
   let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
   const mazeWrap = $('maze-wrap');
   mazeWrap.addEventListener('touchstart', (e) => {
     const t = e.touches[0];
-    touchStartX = t.clientX;
-    touchStartY = t.clientY;
-    touchStartTime = Date.now();
+    touchStartX = t.clientX; touchStartY = t.clientY; touchStartTime = Date.now();
   }, { passive: true });
-
   mazeWrap.addEventListener('touchend', (e) => {
     if (won) return;
     const t = e.changedTouches[0];
-    const dx = t.clientX - touchStartX;
-    const dy = t.clientY - touchStartY;
+    const dx = t.clientX - touchStartX, dy = t.clientY - touchStartY;
     const dt = Date.now() - touchStartTime;
     if (dt > 800) return;
     const absX = Math.abs(dx), absY = Math.abs(dy);
     if (Math.max(absX, absY) < 25) return;
-    if (absX > absY) {
-      if (dx > 0) tryMove(0, 1);
-      else tryMove(0, -1);
-    } else {
-      if (dy > 0) tryMove(1, 0);
-      else tryMove(-1, 0);
-    }
+    if (absX > absY) { dx > 0 ? tryMove(0, 1) : tryMove(0, -1); }
+    else { dy > 0 ? tryMove(1, 0) : tryMove(-1, 0); }
   }, { passive: true });
 
   window.addEventListener('keydown', (e) => {
@@ -2009,27 +2472,104 @@
     else if (e.key === 'ArrowRight') { e.preventDefault(); tryMove(0, 1); }
   });
 
-  // ============================================================
-  //  КНОПКА «ОТКРЫТЬ» — переход к лабиринту
-  // ============================================================
   btnOpen.addEventListener('click', () => {
-    console.log('open clicked');
     btnOpen.classList.remove('visible');
     fadeout.classList.add('active');
-
-    // строим лабиринт в момент нажатия (лениво)
-    try {
-      buildMaze();
-    } catch (err) {
-      console.error('buildMaze error:', err);
-    }
-
+    try { buildMaze(); } catch (err) { console.error('buildMaze error:', err); }
     setTimeout(() => {
       scene2.classList.remove('active');
       mazeScene.classList.add('active');
       setTimeout(() => fadeout.classList.remove('active'), 300);
     }, 1200);
   });
+
+  // ---------- ФИНАЛЬНАЯ СЦЕНА ----------
+  let finalBuilt = false;
+  function buildFinalScene() {
+    if (finalBuilt) return;
+    finalBuilt = true;
+
+    const fStars = $('f-stars');
+    for (let i = 0; i < 50; i++) {
+      const s = document.createElement('div');
+      s.className = 'f-star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 60 + '%';
+      s.style.animationDelay = (Math.random() * 3) + 's';
+      s.style.animationDuration = (2 + Math.random() * 3) + 's';
+      fStars.appendChild(s);
+    }
+    const fTrees = $('f-trees');
+    for (let i = 0; i < 26; i++) {
+      const el = document.createElement('div');
+      el.className = 'f-tree';
+      const w = 14 + Math.random() * 18;
+      const h = 30 + Math.random() * 45;
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.borderLeftWidth = (w/2) + 'px';
+      el.style.borderRightWidth = (w/2) + 'px';
+      el.style.borderBottomWidth = h + 'px';
+      fTrees.appendChild(el);
+    }
+    const fGarlands = $('f-garlands');
+    const garlandPositions = [
+      { left: '10%', top: '22%', n: 8 },
+      { left: '70%', top: '18%', n: 9 },
+      { left: '38%', top: '12%', n: 10 }
+    ];
+    garlandPositions.forEach(pos => {
+      const g = document.createElement('div');
+      g.className = 'garland';
+      g.style.left = pos.left;
+      g.style.top = pos.top;
+      for (let i = 0; i < pos.n; i++) {
+        const b = document.createElement('div');
+        b.className = 'bulb';
+        g.appendChild(b);
+      }
+      fGarlands.appendChild(g);
+    });
+    const fSnow = $('f-snow');
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement('div');
+      s.className = 'f-snow';
+      const size = 1.5 + Math.random() * 3;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.animationDuration = (5 + Math.random() * 7) + 's';
+      s.style.animationDelay = (Math.random() * 8) + 's';
+      s.style.opacity = 0.3 + Math.random() * 0.5;
+      fSnow.appendChild(s);
+    }
+    const fFireworks = $('f-fireworks');
+    const fwPositions = [
+      { left: '18%', top: '20%' },
+      { left: '75%', top: '15%' },
+      { left: '50%', top: '10%' },
+      { left: '88%', top: '30%' }
+    ];
+    const fwColors = ['#ff4a4a', '#ffcc4a', '#4affa0', '#4a90ff', '#ff4ad0'];
+    fwPositions.forEach((pos, idx) => {
+      const fw = document.createElement('div');
+      fw.className = 'firework';
+      fw.style.left = pos.left;
+      fw.style.top = pos.top;
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        const angle = (i / 8) * Math.PI * 2;
+        const dist = 30 + Math.random() * 20;
+        spark.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+        spark.style.setProperty('--dy', (Math.sin(angle) * dist) + 'px');
+        spark.style.background = fwColors[(idx + i) % fwColors.length];
+        spark.style.boxShadow = '0 0 8px ' + fwColors[(idx + i) % fwColors.length];
+        spark.style.animationDelay = (idx * 0.7) + 's';
+        fw.appendChild(spark);
+      }
+      fFireworks.appendChild(fw);
+    });
+  }
 
 })();
 </script>
