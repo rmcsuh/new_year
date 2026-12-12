@@ -144,7 +144,7 @@
     width: 34px; height: 150px;
     z-index: 2;
     transform: translateX(-50%);
-    transition: left 2.5s ease-in-out, opacity 0.5s ease-in-out;
+    transition: left 2s ease-in-out, opacity 0.4s ease-in-out;
   }
   .slender.hidden { opacity: 0; }
 
@@ -180,7 +180,7 @@
     background: #000;
     border-radius: 50%;
     opacity: 0;
-    transition: opacity 1.2s ease-in;
+    transition: opacity 1s ease-in;
   }
   .slender .head .eye.left { left: 22%; }
   .slender .head .eye.right { right: 22%; }
@@ -1467,6 +1467,19 @@
     height: 310px;
     animation: bobFloat 3s ease-in-out infinite alternate;
   }
+  /* СЛОЙ ВОЛОС ЧУТЬ БОЛЬШЕ ГОЛОВЫ */
+  #final-scene .you-final .hair-over {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 112px;
+    height: 84px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #e8d4a0 0%, #d8c088 100%);
+    border-radius: 50% 50% 42% 42% / 60% 60% 40% 40%;
+    z-index: 2;
+    box-shadow: 0 0 4px rgba(180,140,70,0.25);
+  }
   #final-scene .you-final .head {
     position: absolute; top: 0; left: 50%;
     width: 104px; height: 138px;
@@ -1529,7 +1542,6 @@
     transform: translateX(-50%);
     z-index: 2;
   }
-  /* аккуратная улыбка */
   #final-scene .you-final .head .smile {
     position: absolute; bottom: 14%; left: 50%;
     width: 26px; height: 10px;
@@ -1587,7 +1599,21 @@
     100% { transform: translateY(-4px); }
   }
 
-  /* голова — овал, БЕЗ чёлки, с пробором */
+  /* ВОЛОСЫ ЗА ГОЛОВОЙ — чтобы не выглядело как хвостики */
+  #final-scene .nastya-final .hair-back {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 110px;
+    height: 148px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #2a1018 0%, #1a0a10 50%, #0a0508 100%);
+    border-radius: 50% 50% 40% 40% / 40% 40% 60% 60%;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+
+  /* голова — овал, без чёлки */
   #final-scene .nastya-final .head {
     position: absolute; top: 0; left: 50%;
     width: 92px; height: 118px;
@@ -1596,18 +1622,16 @@
     background: linear-gradient(180deg, #f0d0b8 0%, #e0c0a0 50%, #d0b090 100%);
     box-shadow: inset 0 -8px 14px rgba(150,100,60,0.3);
     z-index: 3;
-    /* overflow не скрываем — пряди чуть выходят */
   }
-  /* волосы — только внутри головы: верх с пробором (без чёлки) */
+  /* верх головы — волосы с пробором */
   #final-scene .nastya-final .head .hair {
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 36%;
+    height: 34%;
     background: linear-gradient(180deg, #2a1018 0%, #1a0a10 100%);
     border-radius: 50% 50% 0 0 / 80% 80% 0 0;
     z-index: 1;
   }
-  /* пробор по центру */
   #final-scene .nastya-final .head .hair::after {
     content: ""; position: absolute;
     top: 4px; left: 50%;
@@ -1617,7 +1641,7 @@
     border-radius: 1px;
   }
 
-  /* БОКОВЫЕ ПРЯДИ — опущены ниже, чуть выходят за форму головы */
+  /* боковые пряди */
   #final-scene .nastya-final .hair-strand-l,
   #final-scene .nastya-final .hair-strand-r {
     position: absolute;
@@ -1652,8 +1676,6 @@
   }
   #final-scene .nastya-final .head .eye.left { left: 16%; }
   #final-scene .nastya-final .head .eye.right { right: 16%; }
-
-  /* зрачок */
   #final-scene .nastya-final .head .eye::before {
     content: ""; position: absolute;
     top: 50%; left: 50%;
@@ -1663,7 +1685,6 @@
     transform: translate(-50%, -50%);
     box-shadow: inset 0 0 2px #000;
   }
-  /* блик */
   #final-scene .nastya-final .head .eye::after {
     content: ""; position: absolute;
     top: 22%; left: 30%;
@@ -1673,18 +1694,24 @@
     opacity: 0.9;
   }
 
-  /* ресницы */
-  #final-scene .nastya-final .head .lash {
+  /* БРОВИ: тонкие, весёлые (внешние края приподняты) */
+  #final-scene .nastya-final .head .brow {
     position: absolute;
-    top: 43%;
-    width: 20px;
-    height: 4px;
-    background: #1a0a05;
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    top: 38%;
+    width: 15px;
+    height: 2px;
+    background: #2a1018;
+    border-radius: 2px;
     z-index: 6;
   }
-  #final-scene .nastya-final .head .lash.left { left: 16%; transform: rotate(-8deg); }
-  #final-scene .nastya-final .head .lash.right { right: 16%; transform: rotate(8deg); }
+  #final-scene .nastya-final .head .brow.left {
+    left: 17%;
+    transform: rotate(14deg); /* левый внешний край вверх */
+  }
+  #final-scene .nastya-final .head .brow.right {
+    right: 17%;
+    transform: rotate(-14deg); /* правый внешний край вверх */
+  }
 
   /* нос */
   #final-scene .nastya-final .head .nose {
@@ -1696,7 +1723,7 @@
     z-index: 5;
   }
 
-  /* маленький аккуратный ротик — ТОЛЬКО дуга, без "бабочки" */
+  /* аккуратный милый ротик */
   #final-scene .nastya-final .head .smile {
     position: absolute; bottom: 16%; left: 50%;
     width: 16px; height: 6px;
@@ -1706,7 +1733,7 @@
     z-index: 5;
   }
 
-  /* нежно-бирюзовое платье */
+  /* нежно-бирюзовое платье (БЕЗ банта) */
   #final-scene .nastya-final .dress {
     position: absolute; top: 122px; left: 50%;
     width: 130px; height: 150px;
@@ -1739,25 +1766,6 @@
     box-shadow: 0 0 6px rgba(0,0,0,0.3);
     z-index: 3;
   }
-  #final-scene .nastya-final .bow {
-    position: absolute;
-    top: 38%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 28px; height: 20px;
-    z-index: 4;
-  }
-  #final-scene .nastya-final .bow::before,
-  #final-scene .nastya-final .bow::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 14px; height: 20px;
-    background: linear-gradient(180deg, #4a9090 0%, #2a6a6a 100%);
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.3);
-  }
-  #final-scene .nastya-final .bow::before { left: 0; transform: rotate(-20deg); }
-  #final-scene .nastya-final .bow::after { right: 0; transform: rotate(20deg); }
   #final-scene .nastya-final .skirt {
     position: absolute;
     bottom: 0; left: 0; right: 0;
@@ -2026,6 +2034,7 @@
 
     <div class="final-figures">
       <div class="you-final">
+        <div class="hair-over"></div>
         <div class="head">
           <div class="eye left"></div>
           <div class="eye right"></div>
@@ -2036,21 +2045,21 @@
       </div>
 
       <div class="nastya-final">
+        <div class="hair-back"></div>
         <div class="hair-strand-l"></div>
         <div class="hair-strand-r"></div>
         <div class="head">
           <div class="hair"></div>
           <div class="eye left"></div>
-          <div class="lash left"></div>
+          <div class="brow left"></div>
           <div class="eye right"></div>
-          <div class="lash right"></div>
+          <div class="brow right"></div>
           <div class="nose"></div>
           <div class="smile"></div>
         </div>
         <div class="dress">
           <div class="skirt"></div>
         </div>
-        <div class="bow"></div>
       </div>
 
       <div class="goat-final">
@@ -2173,7 +2182,7 @@
     bgLayer.appendChild(s);
   }
 
-  // ---------- СЛЕНДЕРМЕН ----------
+  // ---------- СЛЕНДЕРМЕН (прогулка ~10 сек) ----------
   const slender = $('slender');
   const eyeLeft = slender.querySelector('.eye.left');
   const eyeRight = slender.querySelector('.eye.right');
@@ -2184,24 +2193,27 @@
   function stopWalk() { slender.classList.remove('walking'); }
 
   setPos(50); walk();
-  setTimeout(() => { setPos(20); }, 3000);
-  setTimeout(() => { stopWalk(); }, 7000);
+  setTimeout(() => { setPos(20); }, 1500);
+  setTimeout(() => { stopWalk(); }, 3500);
+  setTimeout(() => { hide(); }, 4500);
+  setTimeout(() => { setPos(80); show(); walk(); }, 5500);
+  setTimeout(() => { setPos(85); }, 6000);
+  setTimeout(() => { stopWalk(); }, 7500);
   setTimeout(() => { hide(); }, 8000);
-  setTimeout(() => { setPos(80); show(); walk(); }, 10000);
-  setTimeout(() => { setPos(85); }, 11000);
-  setTimeout(() => { stopWalk(); }, 13000);
-  setTimeout(() => { hide(); }, 14000);
-  setTimeout(() => { setPos(20); show(); walk(); }, 16000);
-  setTimeout(() => { setPos(15); }, 17000);
-  setTimeout(() => { stopWalk(); }, 19000);
+  setTimeout(() => { setPos(20); show(); walk(); }, 9000);
+  setTimeout(() => { setPos(15); }, 9500);
+  setTimeout(() => { stopWalk(); }, 10000);
+
+  // 10 сек: замирает + появляются глаза
   setTimeout(() => {
     slender.classList.remove('walking');
     slender.style.animation = 'none';
     slender.style.transform = 'translateX(-50%)';
     eyeLeft.classList.add('visible');
     eyeRight.classList.add('visible');
-  }, 20000);
+  }, 10000);
 
+  // 12.5 сек: скример
   setTimeout(() => {
     $('scream').classList.add('active');
     try {
@@ -2227,7 +2239,7 @@
     } catch(e) {}
     if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 400, 100, 300]);
     setTimeout(() => { $('btn-mask-overlay').classList.add('visible'); }, 1000);
-  }, 23000);
+  }, 12500);
 
   // ---------- СЦЕНА 2 ----------
   const screamEl = $('scream');
