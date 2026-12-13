@@ -1331,6 +1331,23 @@
   }
 
   /* ============================================================
+     ВИДЕО-ВОСПОМИНАНИЕ
+     ============================================================ */
+  #memory-video {
+    position: fixed; inset: 0;
+    background: #000;
+    z-index: 95;
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+  #memory-video video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* ============================================================
      ФИНАЛЬНАЯ СЦЕНА
      ============================================================ */
   #final-scene {
@@ -1613,7 +1630,6 @@
     100% { transform: translateY(-4px); }
   }
 
-  /* волосы за головой */
   #final-scene .nastya-final .hair-back {
     position: absolute;
     top: 0;
@@ -1653,7 +1669,6 @@
     border-radius: 1px;
   }
 
-  /* глаза */
   #final-scene .nastya-final .head .eye {
     position: absolute; top: 48%;
     width: 20px; height: 16px;
@@ -1685,7 +1700,6 @@
     opacity: 0.9;
   }
 
-  /* брови — почти прямые, уголки чуть вверх */
   #final-scene .nastya-final .head .brow {
     position: absolute;
     top: 38%;
@@ -1722,7 +1736,6 @@
     z-index: 5;
   }
 
-  /* тёмно-серое платье */
   #final-scene .nastya-final .dress {
     position: absolute; top: 122px; left: 50%;
     width: 130px; height: 150px;
@@ -1770,7 +1783,6 @@
     pointer-events: none;
   }
 
-  /* козлик */
   #final-scene .goat-final {
     position: absolute;
     left: 50%;
@@ -2010,6 +2022,16 @@
   <div class="maze-label">Чтобы выбраться из коробки —<br>догоните козлика</div>
 </div>
 
+<!-- ВИДЕО-ВОСПОМИНАНИЕ -->
+<div id="memory-video">
+  <video id="memory-video-el" 
+         src="photos/memory.mp4" 
+         playsinline 
+         muted 
+         preload="auto">
+  </video>
+</div>
+
 <div id="final-scene">
   <div id="f-stars"></div>
   <div id="f-trees"></div>
@@ -2169,7 +2191,7 @@
     bgLayer.appendChild(s);
   }
 
-  // ---------- СЛЕНДЕРМЕН (прогулка ~10 сек) ----------
+  // ---------- СЛЕНДЕРМЕН ----------
   const slender = $('slender');
   const eyeLeft = slender.querySelector('.eye.left');
   const eyeRight = slender.querySelector('.eye.right');
@@ -2459,6 +2481,29 @@
     coupleEl.style.top = ((pos.row + 0.5) * cellSize) + '%';
   }
 
+  // ---------- ВИДЕО-ВОСПОМИНАНИЕ ----------
+  function playMemoryVideo() {
+    const container = $('memory-video');
+    const video = $('memory-video-el');
+    container.style.display = 'flex';
+    video.currentTime = 0;
+
+    video.play().catch(() => {
+      // iPhone заблокировал автоплей — показываем кнопку
+      const btn = document.createElement('button');
+      btn.textContent = 'Смотреть';
+      btn.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px 40px;font-size:24px;background:#ffe8a0;color:#12183a;border:none;border-radius:10px;z-index:10;cursor:pointer;font-family:inherit;font-weight:700;';
+      btn.onclick = () => { video.play(); btn.remove(); };
+      container.appendChild(btn);
+    });
+
+    video.onended = () => {
+      container.style.display = 'none';
+      finalScene.classList.add('active');
+      buildFinalScene();
+    };
+  }
+
   function tryMove(dr, dc) {
     if (won || !walls || !pos) return;
     const nr = pos.row + dr, nc = pos.col + dc;
@@ -2476,8 +2521,7 @@
         fadeout.classList.add('active');
         setTimeout(() => {
           mazeScene.classList.remove('active');
-          finalScene.classList.add('active');
-          buildFinalScene();
+          playMemoryVideo();
           setTimeout(() => fadeout.classList.remove('active'), 300);
         }, 1200);
       }, 300);
